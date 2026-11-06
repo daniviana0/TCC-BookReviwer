@@ -1,0 +1,11 @@
+@model double
+@{
+    var nota = Math.Clamp(Model, 0, 5);
+}
+<span class="stars" role="img" aria-label="Nota @nota.ToString("0.0") de 5">
+    @for (var i = 1; i <= 5; i++)
+    {
+        var icon = nota >= i ? "bi-star-fill" : nota >= i - 0.5 ? "bi-star-half" : "bi-star";
+        <i class="bi @icon" aria-hidden="true"></i>
+    }
+</span>

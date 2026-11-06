@@ -1,0 +1,44 @@
+@model TrendsVM
+@{
+    ViewData["Title"] = "Tendências";
+}
+<div class="container page-stack">
+    <header class="page-head">
+        <h1 class="page-title"><i class="bi bi-graph-up-arrow"></i> Tendências</h1>
+        <p class="page-subtitle">Explore os livros de cada gênero.</p>
+    </header>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Prateleiras.Any())
+    {
+        <div class="shelves">
+            @foreach (var prateleira in Model.Prateleiras)
+            {
+                <section class="shelf">
+                    <div class="shelf__head">
+                        <h2>@prateleira.Genero</h2>
+                        <a class="link-more" asp-controller="Books" asp-action="Index" asp-route-genero="@prateleira.Genero">Ver todos <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="shelf__books">
+                        @foreach (var livro in prateleira.Livros)
+                        {
+                            <a class="shelf__book" asp-controller="Books" asp-action="Details" asp-route-id="@livro.Id" title="@livro.Titulo — @livro.Autor">
+                                <img src="@(string.IsNullOrWhiteSpace(livro.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : livro.CapaUrl)" alt="@livro.Titulo" loading="lazy" />
+                                <span>@livro.Titulo</span>
+                            </a>
+                        }
+                    </div>
+                </section>
+            }
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-bookshelf" aria-hidden="true"></i>
+            <h2>Nenhum gênero disponível ainda</h2>
+            <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Ver todos os livros</a>
+        </div>
+    }
+</div>

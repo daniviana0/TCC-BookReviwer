@@ -1,0 +1,71 @@
+@model AdminUsersIndexVM
+@{
+    ViewData["Title"] = "Gerenciar Usuários";
+    var meuId = User.GetUserId();
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="admin-stack">
+    <div class="admin-toolbar">
+        <form method="get" asp-action="Index" class="search-bar search-bar--compact" role="search">
+            <label for="busca" class="sr-only">Buscar por nome ou e-mail</label>
+            <div class="input-icon">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input id="busca" name="busca" type="search" value="@Model.Busca" placeholder="Buscar por nome ou e-mail..." maxlength="100" />
+            </div>
+            <button type="submit" class="btn btn-ghost">Buscar</button>
+        </form>
+        <p class="result-count result-count--inline">@Model.Usuarios.Count @(Model.Usuarios.Count == 1 ? "usuário" : "usuários")</p>
+    </div>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Usuarios.Any())
+    {
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Reviews</th><th>Status</th><th class="col-actions">Ações</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model.Usuarios)
+                    {
+                        var isAdmin = (u.Perfil ?? "").Contains(Roles.Admin);
+                        <tr class="@(u.Ativo ? "" : "is-muted")">
+                            <td data-label="Nome">
+                                <a class="strong" asp-action="Details" asp-route-id="@u.Id">@u.Nome</a>
+                                @if (u.Id == meuId) { <small class="muted">(você)</small> }
+                            </td>
+                            <td data-label="E-mail" class="col-break">@u.Email</td>
+                            <td data-label="Perfil"><span class="badge @(isAdmin ? "badge--admin" : "")">@(string.IsNullOrWhiteSpace(u.Perfil) ? "–" : u.Perfil)</span></td>
+                            <td data-label="Reviews">@u.TotalReviews</td>
+                            <td data-label="Status">
+                                <span class="status @(u.Ativo ? "status--on" : "status--off")">@(u.Ativo ? "Ativo" : "Inativo")</span>
+                            </td>
+                            <td data-label="Ações" class="col-actions">
+                                <div class="row-actions">
+                                    <a class="icon-btn" asp-action="Details" asp-route-id="@u.Id" title="Visualizar" aria-label="Visualizar @u.Nome"><i class="bi bi-eye"></i></a>
+                                    @if (u.Ativo && !isAdmin && u.Id != meuId)
+                                    {
+                                        <form method="post" asp-action="Deactivate" asp-route-id="@u.Id"
+                                              data-confirm="Desativar @u.Nome? A pessoa não conseguirá mais entrar no BookReviewer.">
+                                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                            <button type="submit" class="icon-btn icon-btn--danger" title="Desativar" aria-label="Desativar @u.Nome"><i class="bi bi-person-slash"></i></button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <h2>Nenhum usuário encontrado</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Busca)) { <a class="btn btn-ghost" asp-action="Index">Limpar busca</a> }
+        </div>
+    }
+</div>

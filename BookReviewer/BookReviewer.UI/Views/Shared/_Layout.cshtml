@@ -1,0 +1,63 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "is-active" : "";
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · BookReviewer</title>
+    <link rel="icon" type="image/png" href="~/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="BookReviewer - página inicial">
+                <img src="~/img/logo.png" alt="BookReviewer" />
+            </a>
+
+            <button class="nav-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="site-nav" id="menu-principal">
+                <nav class="nav-pill" aria-label="Navegação principal">
+                    <a class="@Active("Home")" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="@Active("Books")" asp-controller="Books" asp-action="Index">Livros</a>
+                    <a class="@Active("Trends")" asp-controller="Trends" asp-action="Index">Tendências</a>
+                    <a class="@Active("Favorites")" asp-controller="Favorites" asp-action="Index">Favoritos</a>
+                </nav>
+                <partial name="_UserMenu" />
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo" class="site-main">
+        <partial name="_Alerts" />
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <img src="~/img/logo.png" alt="BookReviewer" class="site-footer__logo" />
+            <p class="site-footer__quote">
+                Um leitor vive mil vidas antes de morrer.<br />O homem que nunca lê vive apenas uma.
+            </p>
+            <small>&copy; @DateTime.Now.Year BookReviewer</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

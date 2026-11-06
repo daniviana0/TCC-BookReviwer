@@ -1,0 +1,62 @@
+@model AdminBooksIndexVM
+@{
+    ViewData["Title"] = "Livros";
+}
+<div class="admin-stack">
+    <div class="admin-toolbar">
+        <form method="get" asp-action="Index" class="search-bar search-bar--compact" role="search">
+            <label for="busca" class="sr-only">Buscar por título ou autor</label>
+            <div class="input-icon">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input id="busca" name="busca" type="search" value="@Model.Busca" placeholder="Buscar por título ou autor..." maxlength="100" />
+            </div>
+            <button type="submit" class="btn btn-ghost">Buscar</button>
+        </form>
+        <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Novo livro</a>
+    </div>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Livros.Any())
+    {
+        <p class="result-count">@Model.Livros.Count @(Model.Livros.Count == 1 ? "livro" : "livros")</p>
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Capa</th><th>Título</th><th>Autor</th><th>Gênero</th><th>Média</th><th>Reviews</th><th class="col-actions">Ações</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var l in Model.Livros)
+                    {
+                        <tr>
+                            <td data-label="Capa"><partial name="_Thumb" model="l.CapaUrl" /></td>
+                            <td data-label="Título"><a class="strong" asp-action="Details" asp-route-id="@l.Id">@l.Titulo</a></td>
+                            <td data-label="Autor">@l.Autor</td>
+                            <td data-label="Gênero"><span class="badge">@l.Genero</span></td>
+                            <td data-label="Média">@(l.TotalReviews > 0 ? l.MediaAvaliacoes.ToString("0.0") : "–")</td>
+                            <td data-label="Reviews">@l.TotalReviews</td>
+                            <td data-label="Ações" class="col-actions">
+                                <div class="row-actions">
+                                    <a class="icon-btn" asp-action="Details" asp-route-id="@l.Id" title="Visualizar" aria-label="Visualizar @l.Titulo"><i class="bi bi-eye"></i></a>
+                                    <a class="icon-btn" asp-action="Edit" asp-route-id="@l.Id" title="Editar" aria-label="Editar @l.Titulo"><i class="bi bi-pencil"></i></a>
+                                    <form method="post" asp-action="Delete" asp-route-id="@l.Id"
+                                          data-confirm="Excluir “@l.Titulo”? As reviews, favoritos e destaques deste livro também serão removidos.">
+                                        <button type="submit" class="icon-btn icon-btn--danger" title="Excluir" aria-label="Excluir @l.Titulo"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            <h2>@(string.IsNullOrWhiteSpace(Model.Busca) ? "Nenhum livro cadastrado" : "Nenhum livro encontrado")</h2>
+            <a class="btn btn-primary" asp-action="Create">Cadastrar livro</a>
+        </div>
+    }
+</div>

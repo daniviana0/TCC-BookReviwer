@@ -1,0 +1,101 @@
+@model AdminDashboardVM
+@{
+    ViewData["Title"] = "Dashboard";
+    var d = Model.Dados;
+    var destaque = d?.DestaqueDoMes?.Livro;
+}
+<div class="admin-stack">
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (d is not null)
+    {
+        <section class="kpi-grid" aria-label="Totais">
+            <a class="kpi" asp-controller="Users" asp-action="Index">
+                <i class="bi bi-people"></i>
+                <div><strong>@d.TotalUsuarios.ToString("N0")</strong><span>Usuários</span></div>
+            </a>
+            <a class="kpi" asp-controller="Books" asp-action="Index">
+                <i class="bi bi-book"></i>
+                <div><strong>@d.TotalLivros.ToString("N0")</strong><span>Livros</span></div>
+            </a>
+            <a class="kpi" asp-controller="Reviews" asp-action="Index">
+                <i class="bi bi-chat-square-text"></i>
+                <div><strong>@d.TotalReviews.ToString("N0")</strong><span>Reviews</span></div>
+            </a>
+            <div class="kpi">
+                <i class="bi bi-heart"></i>
+                <div><strong>@d.TotalFavoritos.ToString("N0")</strong><span>Favoritos</span></div>
+            </div>
+        </section>
+
+        <div class="admin-split">
+            <section class="panel" aria-labelledby="dm-titulo">
+                <div class="panel-head">
+                    <h2 class="panel__title" id="dm-titulo"><i class="bi bi-award"></i> Destaque do mês</h2>
+                    <a class="link-more" asp-controller="FeaturedBook" asp-action="Index">Alterar <i class="bi bi-arrow-right"></i></a>
+                </div>
+                @if (destaque is not null)
+                {
+                    <div class="mini-feature">
+                        <img src="@(string.IsNullOrWhiteSpace(destaque.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : destaque.CapaUrl)" alt="" />
+                        <div>
+                            <strong>@destaque.Titulo</strong>
+                            <span class="muted">@destaque.Autor</span>
+                            <partial name="_Stars" model="destaque.MediaAvaliacoes" />
+                            <small class="muted">@destaque.TotalReviews @(destaque.TotalReviews == 1 ? "review" : "reviews")</small>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state empty-state--compact">
+                        <i class="bi bi-award" aria-hidden="true"></i>
+                        <h3>Nenhum destaque definido para este mês</h3>
+                        <a class="btn btn-primary btn-sm" asp-controller="FeaturedBook" asp-action="Index">Escolher livro</a>
+                    </div>
+                }
+            </section>
+
+            <section class="panel" aria-labelledby="atalhos-titulo">
+                <h2 class="panel__title" id="atalhos-titulo"><i class="bi bi-lightning"></i> Atalhos</h2>
+                <div class="quick-actions">
+                    <a class="btn btn-soft" asp-controller="Books" asp-action="Create"><i class="bi bi-plus-lg"></i> Novo livro</a>
+                    <a class="btn btn-soft" asp-controller="Banners" asp-action="Create"><i class="bi bi-image"></i> Novo banner</a>
+                    <a class="btn btn-soft" asp-controller="FeaturedAuthors" asp-action="Create"><i class="bi bi-feather"></i> Novo autor em destaque</a>
+                    <a class="btn btn-soft" asp-controller="Reviews" asp-action="Index"><i class="bi bi-shield-check"></i> Moderar reviews</a>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel" aria-labelledby="recentes-titulo">
+            <div class="panel-head">
+                <h2 class="panel__title" id="recentes-titulo"><i class="bi bi-clock-history"></i> Reviews recentes</h2>
+                <a class="link-more" asp-controller="Reviews" asp-action="Index">Ver todas <i class="bi bi-arrow-right"></i></a>
+            </div>
+            @if (d.ReviewsRecentes.Any())
+            {
+                <div class="table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>Usuário</th><th>Livro</th><th>Nota</th><th>Comentário</th><th>Data</th></tr></thead>
+                        <tbody>
+                            @foreach (var r in d.ReviewsRecentes)
+                            {
+                                <tr>
+                                    <td data-label="Usuário"><a asp-controller="Users" asp-action="Details" asp-route-id="@r.UsuarioId">@r.UsuarioNome</a></td>
+                                    <td data-label="Livro"><a asp-controller="Books" asp-action="Details" asp-route-id="@r.LivroId">@r.LivroTitulo</a></td>
+                                    <td data-label="Nota"><partial name="_Stars" model="(double)r.Nota" /></td>
+                                    <td data-label="Comentário"><span class="clamp-2">@r.Comentario</span></td>
+                                    <td data-label="Data">@r.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="muted">Nenhuma review publicada ainda.</p>
+            }
+        </section>
+    }
+</div>

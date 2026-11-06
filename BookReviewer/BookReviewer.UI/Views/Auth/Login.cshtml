@@ -1,0 +1,40 @@
+@model LoginVM
+@{
+    ViewData["Title"] = "Entrar";
+    ViewData["ReturnUrl"] = Model.ReturnUrl;
+}
+<div class="container auth-page">
+    <div class="auth-card">
+        <partial name="_AuthTabs" model="@("login")" />
+        <p class="auth-card__lead">Que bom te ver de novo! Entre para avaliar e favoritar livros.</p>
+
+        <form method="post" asp-action="Login" class="form" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="field">
+                <label asp-for="Email" class="label"></label>
+                <div class="input-icon input-icon--end">
+                    <input asp-for="Email" class="input" autocomplete="email" placeholder="seu@email.com" />
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                </div>
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Senha" class="label"></label>
+                <div class="input-icon input-icon--end">
+                    <input asp-for="Senha" class="input" autocomplete="current-password" placeholder="Sua senha" />
+                    <button type="button" class="input-icon__btn" data-toggle-password aria-label="Mostrar senha"><i class="bi bi-eye"></i></button>
+                </div>
+                <span asp-validation-for="Senha" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Entrar</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

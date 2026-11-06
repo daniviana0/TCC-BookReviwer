@@ -1,0 +1,20 @@
+@model BookDto
+<article class="book-card">
+    <a class="book-card__cover" asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id" tabindex="-1" aria-hidden="true">
+        <img src="@(string.IsNullOrWhiteSpace(Model.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : Model.CapaUrl)"
+             alt="" loading="lazy" />
+    </a>
+    <div class="book-card__body">
+        <h3 class="book-card__title">
+            <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.Id">@Model.Titulo</a>
+        </h3>
+        <p class="book-card__author">@Model.Autor</p>
+        <div class="book-card__footer">
+            <div class="book-card__rating">
+                <partial name="_Stars" model="Model.MediaAvaliacoes" />
+                <small>(@Model.TotalReviews)</small>
+            </div>
+            <partial name="_FavoriteButton" model="Model" />
+        </div>
+    </div>
+</article>

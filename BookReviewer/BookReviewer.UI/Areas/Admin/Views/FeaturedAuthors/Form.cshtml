@@ -1,0 +1,45 @@
+@model AdminAuthorFormVM
+@{
+    ViewData["Title"] = Model.IsEdit ? "Editar autor em destaque" : "Novo autor em destaque";
+}
+<div class="admin-stack admin-narrow">
+    <a class="back-link" asp-action="Index"><i class="bi bi-arrow-left"></i> Voltar para autores</a>
+
+    <form method="post" asp-action="@(Model.IsEdit ? "Edit" : "Create")" asp-route-id="@Model.Id"
+          enctype="multipart/form-data" class="panel form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+        <input type="hidden" asp-for="ImagemAtualUrl" />
+
+        <partial name="_ImageInput" model='new ImageInputVM { Field = "Imagem", Label = "Foto", CurrentUrl = Model.ImagemAtualUrl, Required = false, Round = true, Hint = "Formato retrato ou quadrado · JPG, PNG, WEBP ou GIF · até 5 MB" }' />
+
+        <div class="field">
+            <label asp-for="Nome" class="label">Nome <span class="required" aria-hidden="true">*</span></label>
+            <input asp-for="Nome" class="input input--box" maxlength="120" />
+            <span asp-validation-for="Nome" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Descricao" class="label"></label>
+            <textarea asp-for="Descricao" rows="4" class="textarea textarea--sm" maxlength="500" data-counter
+                      placeholder="Uma frase curta sobre o autor e suas obras."></textarea>
+            <div class="field__meta">
+                <span asp-validation-for="Descricao" class="field-error"></span>
+                <small class="counter" aria-live="polite"></small>
+            </div>
+        </div>
+
+        <label class="check">
+            <input asp-for="Ativo" />
+            <span>Exibir no carrossel da Home</span>
+        </label>
+
+        <div class="form-actions">
+            <a class="btn btn-ghost" asp-action="Index">Cancelar</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> @(Model.IsEdit ? "Salvar alterações" : "Adicionar autor")</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,76 @@
+@model AdminReviewsIndexVM
+@{
+    ViewData["Title"] = "Reviews";
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<div class="admin-stack">
+    <div class="admin-toolbar">
+        <form method="get" asp-action="Index" class="filter-bar">
+            <label for="livroId" class="label">Filtrar por livro</label>
+            <select id="livroId" name="livroId" class="input input--box select" data-autosubmit>
+                <option value="">Todos os livros</option>
+                @foreach (var l in Model.Livros)
+                {
+                    if (Model.LivroId == l.Id)
+                    {
+                        <option value="@l.Id" selected>@l.Titulo</option>
+                    }
+                    else
+                    {
+                        <option value="@l.Id">@l.Titulo</option>
+                    }
+                }
+            </select>
+            <noscript><button type="submit" class="btn btn-ghost btn-sm">Filtrar</button></noscript>
+        </form>
+        <p class="result-count result-count--inline">@Model.Reviews.Count @(Model.Reviews.Count == 1 ? "review" : "reviews")</p>
+    </div>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Reviews.Any())
+    {
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>Usuário</th><th>Livro</th><th>Nota</th><th>Comentário</th><th>Data</th><th class="col-actions">Ações</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Reviews)
+                    {
+                        <tr>
+                            <td data-label="Usuário"><a class="strong" asp-controller="Users" asp-action="Details" asp-route-id="@r.UsuarioId">@r.UsuarioNome</a></td>
+                            <td data-label="Livro"><a asp-controller="Books" asp-action="Details" asp-route-id="@r.LivroId">@r.LivroTitulo</a></td>
+                            <td data-label="Nota"><partial name="_Stars" model="(double)r.Nota" /></td>
+                            <td data-label="Comentário" class="col-text">
+                                <details class="comment">
+                                    <summary class="clamp-2">@r.Comentario</summary>
+                                    <p>@r.Comentario</p>
+                                </details>
+                            </td>
+                            <td data-label="Data">
+                                @r.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")
+                                @if (r.DataAtualizacao.HasValue) { <small class="muted">(editada)</small> }
+                            </td>
+                            <td data-label="Ações" class="col-actions">
+                                <form method="post" asp-action="Delete" asp-route-id="@r.Id"
+                                      data-confirm="Excluir a review de @r.UsuarioNome sobre “@r.LivroTitulo”? Essa ação não pode ser desfeita.">
+                                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                    <button type="submit" class="btn btn-ghost btn-sm btn-danger-text"><i class="bi bi-trash"></i> Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            <h2>Nenhuma review encontrada</h2>
+            @if (Model.LivroId.HasValue) { <a class="btn btn-ghost" asp-action="Index">Ver todas</a> }
+        </div>
+    }
+</div>

@@ -1,0 +1,59 @@
+@model BooksIndexVM
+@{
+    ViewData["Title"] = "Livros";
+    var temFiltro = !string.IsNullOrWhiteSpace(Model.Busca) || !string.IsNullOrWhiteSpace(Model.GeneroSelecionado);
+}
+<div class="container page-stack">
+    <header class="page-head">
+        <h1 class="page-title"><i class="bi bi-book"></i> Todos os livros</h1>
+        <p class="page-subtitle">Busque por título ou autor e encontre sua próxima leitura.</p>
+    </header>
+
+    <form method="get" asp-action="Index" class="search-bar" role="search">
+        @if (!string.IsNullOrWhiteSpace(Model.GeneroSelecionado))
+        {
+            <input type="hidden" name="genero" value="@Model.GeneroSelecionado" />
+        }
+        <label for="busca" class="sr-only">Buscar por título ou autor</label>
+        <div class="input-icon">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="busca" name="busca" type="search" value="@Model.Busca" placeholder="Buscar por título ou autor..." maxlength="100" />
+        </div>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+
+    @if (Model.Generos.Any())
+    {
+        <nav class="chips" aria-label="Filtrar por gênero">
+            <a class="chip @(string.IsNullOrWhiteSpace(Model.GeneroSelecionado) ? "is-active" : "")"
+               asp-action="Index" asp-route-busca="@Model.Busca">Todos</a>
+            @foreach (var genero in Model.Generos)
+            {
+                <a class="chip @(string.Equals(genero, Model.GeneroSelecionado, StringComparison.OrdinalIgnoreCase) ? "is-active" : "")"
+                   asp-action="Index" asp-route-genero="@genero" asp-route-busca="@Model.Busca">@genero</a>
+            }
+        </nav>
+    }
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Livros.Any())
+    {
+        <p class="result-count">@Model.Livros.Count @(Model.Livros.Count == 1 ? "livro encontrado" : "livros encontrados")</p>
+        <div class="book-grid">
+            @foreach (var livro in Model.Livros)
+            {
+                <partial name="_BookCard" model="livro" />
+            }
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h2>Nenhum livro encontrado</h2>
+            <p>@(temFiltro ? "Tente buscar por outro título, autor ou gênero." : "Ainda não há livros cadastrados.")</p>
+            @if (temFiltro) { <a class="btn btn-ghost" asp-action="Index">Limpar filtros</a> }
+        </div>
+    }
+</div>

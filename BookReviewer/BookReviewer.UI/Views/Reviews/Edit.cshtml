@@ -1,0 +1,50 @@
+@model ReviewEditVM
+@{
+    ViewData["Title"] = "Editar avaliação";
+}
+<div class="container page-stack page-narrow">
+    <header class="page-head">
+        <h1 class="page-title"><i class="bi bi-pencil-square"></i> Editar avaliação</h1>
+    </header>
+
+    <div class="panel edit-review">
+        <div class="edit-review__book">
+            <img src="@(string.IsNullOrWhiteSpace(Model.LivroCapaUrl) ? Url.Content("~/img/sem-capa.svg") : Model.LivroCapaUrl)" alt="" />
+            <div>
+                <strong>@Model.LivroTitulo</strong>
+                @if (!string.IsNullOrWhiteSpace(Model.LivroAutor)) { <small class="muted">@Model.LivroAutor</small> }
+            </div>
+        </div>
+
+        <form method="post" asp-action="Edit" asp-route-id="@Model.Id" class="form" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="LivroId" />
+            <input type="hidden" asp-for="LivroTitulo" />
+            <input type="hidden" asp-for="LivroAutor" />
+            <input type="hidden" asp-for="LivroCapaUrl" />
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <partial name="_StarInput" model="Model.Nota" />
+
+            <div class="field">
+                <label asp-for="Comentario" class="label">Comentário <span class="required" aria-hidden="true">*</span></label>
+                <textarea asp-for="Comentario" rows="7" class="textarea" data-counter maxlength="@ReviewFormVM.ComentarioMax"></textarea>
+                <div class="field__meta">
+                    <span asp-validation-for="Comentario" class="field-error"></span>
+                    <small class="counter" aria-live="polite"></small>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-ghost" href="@(Url.IsLocalUrl(Model.ReturnUrl) ? Model.ReturnUrl : Url.Action("Details", "Books", new { id = Model.LivroId }))">Cancelar</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> Salvar alterações</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,30 @@
+@if (User.IsAuthenticated())
+{
+    <div class="user-menu" data-dropdown>
+        <button class="user-menu__trigger" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="avatar" aria-hidden="true">@User.GetInitials()</span>
+            <span class="user-menu__name">@User.GetUserName()</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="user-menu__panel" role="menu">
+            <div class="user-menu__header">
+                <strong>@User.GetUserName()</strong>
+                <small>@User.GetUserEmail()</small>
+            </div>
+            @if (User.IsAdmin())
+            {
+                <a role="menuitem" class="user-menu__admin" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2"></i> Administração</a>
+            }
+            <a role="menuitem" asp-controller="Profile" asp-action="Index"><i class="bi bi-person"></i> Meu Perfil</a>
+            <a role="menuitem" asp-controller="Reviews" asp-action="Mine"><i class="bi bi-chat-square-text"></i> Minhas Reviews</a>
+            <a role="menuitem" asp-controller="Favorites" asp-action="Index"><i class="bi bi-heart"></i> Favoritos</a>
+            <form asp-controller="Auth" asp-action="Logout" method="post">
+                <button type="submit" role="menuitem"><i class="bi bi-box-arrow-right"></i> Sair</button>
+            </form>
+        </div>
+    </div>
+}
+else
+{
+    <a class="btn btn-glass" asp-controller="Auth" asp-action="Login">Login</a>
+}

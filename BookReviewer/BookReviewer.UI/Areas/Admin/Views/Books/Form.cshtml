@@ -1,0 +1,67 @@
+@model AdminBookFormVM
+@{
+    ViewData["Title"] = Model.IsEdit ? "Editar livro" : "Novo livro";
+}
+<div class="admin-stack admin-narrow">
+    <a class="back-link" asp-action="Index"><i class="bi bi-arrow-left"></i> Voltar para livros</a>
+
+    <form method="post" asp-action="@(Model.IsEdit ? "Edit" : "Create")" asp-route-id="@Model.Id"
+          enctype="multipart/form-data" class="panel form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+        <input type="hidden" asp-for="CapaAtualUrl" />
+
+        <div class="field">
+            <label asp-for="Titulo" class="label">Título <span class="required" aria-hidden="true">*</span></label>
+            <input asp-for="Titulo" class="input input--box" maxlength="200" />
+            <span asp-validation-for="Titulo" class="field-error"></span>
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label asp-for="Autor" class="label">Autor <span class="required" aria-hidden="true">*</span></label>
+                <input asp-for="Autor" class="input input--box" maxlength="150" />
+                <span asp-validation-for="Autor" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Genero" class="label">Gênero <span class="required" aria-hidden="true">*</span></label>
+                <input asp-for="Genero" class="input input--box" maxlength="60" list="generos" autocomplete="off" />
+                <datalist id="generos">
+                    @foreach (var g in Model.GenerosExistentes)
+                    {
+                        <option value="@g"></option>
+                    }
+                </datalist>
+                <small class="muted">Escolha um gênero existente ou digite um novo.</small>
+                <span asp-validation-for="Genero" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="Sinopse" class="label">Sinopse <span class="required" aria-hidden="true">*</span></label>
+            <textarea asp-for="Sinopse" rows="7" class="textarea" maxlength="4000" data-counter></textarea>
+            <div class="field__meta">
+                <span asp-validation-for="Sinopse" class="field-error"></span>
+                <small class="counter" aria-live="polite"></small>
+            </div>
+        </div>
+
+        <partial name="_ImageInput" model='new ImageInputVM { Field = "Capa", Label = "Capa", CurrentUrl = Model.CapaAtualUrl, Required = false }' />
+
+        @if (Model.IsEdit && !string.IsNullOrWhiteSpace(Model.CapaAtualUrl))
+        {
+            <label class="check">
+                <input asp-for="RemoverCapa" />
+                <span>Remover a capa atual (ignorado se uma nova imagem for enviada)</span>
+            </label>
+        }
+
+        <div class="form-actions">
+            <a class="btn btn-ghost" asp-action="@(Model.IsEdit ? "Details" : "Index")" asp-route-id="@Model.Id">Cancelar</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> @(Model.IsEdit ? "Salvar alterações" : "Cadastrar livro")</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

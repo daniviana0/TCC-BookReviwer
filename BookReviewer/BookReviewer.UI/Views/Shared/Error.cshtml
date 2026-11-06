@@ -1,0 +1,16 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Erro";
+}
+<section class="container state-page">
+    <img src="~/img/logo.png" alt="" class="state-page__img" />
+    <h1>@Model.Title</h1>
+    <p>@Model.Message</p>
+    @if (!string.IsNullOrEmpty(Model.RequestId))
+    {
+        <small class="muted">Código para suporte: @Model.RequestId</small>
+    }
+    <div class="state-page__actions">
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Voltar ao início</a>
+    </div>
+</section>

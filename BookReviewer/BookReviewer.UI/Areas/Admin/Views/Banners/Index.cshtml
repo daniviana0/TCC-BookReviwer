@@ -1,0 +1,52 @@
+@model AdminBannersIndexVM
+@{
+    ViewData["Title"] = "Gerenciar Banners";
+}
+<div class="admin-stack">
+    <div class="admin-toolbar">
+        <p class="muted">Banners ativos aparecem no carrossel da Home, na ordem de cadastro.</p>
+        <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Novo banner</a>
+    </div>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Banners.Any())
+    {
+        <div class="media-grid">
+            @foreach (var b in Model.Banners)
+            {
+                <article class="media-card @(b.Ativo ? "" : "is-muted")">
+                    <div class="media-card__img media-card__img--wide">
+                        <img src="@(string.IsNullOrWhiteSpace(b.ImagemUrl) ? Url.Content("~/img/sem-capa.svg") : b.ImagemUrl)" alt="@b.Titulo" loading="lazy" />
+                        <span class="status @(b.Ativo ? "status--on" : "status--off") media-card__status">@(b.Ativo ? "Ativo" : "Inativo")</span>
+                    </div>
+                    <div class="media-card__body">
+                        <h2>@b.Titulo</h2>
+                        @if (!string.IsNullOrWhiteSpace(b.Descricao)) { <p class="clamp-2">@b.Descricao</p> }
+                        @if (!string.IsNullOrWhiteSpace(b.Link)) { <small class="muted col-break"><i class="bi bi-link-45deg"></i> @b.Link</small> }
+                    </div>
+                    <div class="media-card__actions">
+                        <form method="post" asp-action="Toggle" asp-route-id="@b.Id">
+                            <button type="submit" class="btn btn-ghost btn-sm">
+                                <i class="bi @(b.Ativo ? "bi-eye-slash" : "bi-eye")"></i> @(b.Ativo ? "Desativar" : "Ativar")
+                            </button>
+                        </form>
+                        <a class="icon-btn" asp-action="Edit" asp-route-id="@b.Id" title="Editar" aria-label="Editar @b.Titulo"><i class="bi bi-pencil"></i></a>
+                        <form method="post" asp-action="Delete" asp-route-id="@b.Id" data-confirm="Excluir o banner “@b.Titulo”?">
+                            <button type="submit" class="icon-btn icon-btn--danger" title="Excluir" aria-label="Excluir @b.Titulo"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-images" aria-hidden="true"></i>
+            <h2>Nenhum banner cadastrado</h2>
+            <p>Sem banners ativos, a Home mostra uma faixa padrão de boas-vindas.</p>
+            <a class="btn btn-primary" asp-action="Create">Cadastrar banner</a>
+        </div>
+    }
+</div>

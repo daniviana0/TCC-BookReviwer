@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Página não encontrada";
+}
+<section class="container state-page">
+    <img src="~/img/logo.png" alt="" class="state-page__img" />
+    <h1>Ops! Essa página se perdeu na estante.</h1>
+    <p>O livro ou a página que você procura não existe ou foi removido.</p>
+    <div class="state-page__actions">
+        <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Explorar livros</a>
+        <a class="btn btn-ghost" asp-controller="Home" asp-action="Index">Voltar ao início</a>
+    </div>
+</section>

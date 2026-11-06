@@ -1,0 +1,17 @@
+@model int?
+@* Seletor de nota (1 a 5). Inputs em ordem reversa para o efeito de hover via CSS. *@
+<fieldset class="star-input">
+    <legend class="label">Sua nota <span class="required" aria-hidden="true">*</span></legend>
+    <div class="star-input__stars">
+        @for (var i = 5; i >= 1; i--)
+        {
+            <input type="radio" id="nota-@i" name="Nota" value="@i" checked="@(Model == i)"
+                   data-val="true" data-val-required="Selecione uma nota de 1 a 5 estrelas." />
+            <label for="nota-@i" title="@i @(i == 1 ? "estrela" : "estrelas")">
+                <i class="bi bi-star-fill" aria-hidden="true"></i>
+                <span class="sr-only">@i @(i == 1 ? "estrela" : "estrelas")</span>
+            </label>
+        }
+    </div>
+    <span class="field-validation-valid field-error" data-valmsg-for="Nota" data-valmsg-replace="true"></span>
+</fieldset>

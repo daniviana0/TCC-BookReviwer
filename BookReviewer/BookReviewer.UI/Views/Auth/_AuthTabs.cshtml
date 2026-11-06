@@ -1,0 +1,11 @@
+@model string
+@{
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+<div class="auth-tabs" role="tablist">
+    <a role="tab" class="@(Model == "login" ? "is-active" : "")" aria-selected="@(Model == "login" ? "true" : "false")"
+       asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@returnUrl">Entrar</a>
+    <span class="auth-tabs__divider" aria-hidden="true"></span>
+    <a role="tab" class="@(Model == "register" ? "is-active" : "")" aria-selected="@(Model == "register" ? "true" : "false")"
+       asp-controller="Auth" asp-action="Register" asp-route-returnUrl="@returnUrl">Criar conta</a>
+</div>

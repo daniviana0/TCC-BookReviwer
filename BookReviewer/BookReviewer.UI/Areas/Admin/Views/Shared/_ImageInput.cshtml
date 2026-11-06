@@ -1,0 +1,29 @@
+@model ImageInputVM
+@{
+    var erro = ViewData.ModelState[Model.Field]?.Errors.FirstOrDefault()?.ErrorMessage;
+    var vazio = string.IsNullOrWhiteSpace(Model.CurrentUrl);
+    var fallback = Url.Content(Model.Round ? "~/img/sem-foto.svg" : "~/img/sem-capa.svg");
+}
+@* Campo de upload com pré-visualização da imagem *@
+<div class="field">
+    <label for="@Model.Field" class="label">
+        @Model.Label
+        @if (Model.Required)
+        {
+            <span class="required" aria-hidden="true">*</span>
+        }
+    </label>
+    <div class="image-input">
+        <img class="image-input__preview @(Model.Round ? "is-round" : "")"
+             src="@(vazio ? fallback : Model.CurrentUrl)" alt="Pré-visualização" data-preview-for="@Model.Field" />
+        <div class="image-input__controls">
+            <input type="file" id="@Model.Field" name="@Model.Field" class="input-file"
+                   accept=".jpg,.jpeg,.png,.webp,.gif" data-image-preview />
+            <small class="muted">@Model.Hint</small>
+            @if (!string.IsNullOrEmpty(erro))
+            {
+                <span class="field-error">@erro</span>
+            }
+        </div>
+    </div>
+</div>

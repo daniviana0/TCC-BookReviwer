@@ -1,0 +1,142 @@
+@model BookDetailsVM
+@{
+    var livro = Model.Livro;
+    ViewData["Title"] = livro.Titulo;
+    var reviewErro = TempData[TempDataKeys.ReviewError] as string;
+    var detalhesUrl = Url.Action("Details", "Books", new { id = livro.Id });
+}
+<div class="container page-stack">
+    <nav class="breadcrumb" aria-label="Você está em">
+        <a asp-controller="Home" asp-action="Index">Home</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <a asp-controller="Books" asp-action="Index">Livros</a>
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        <span aria-current="page">@livro.Titulo</span>
+    </nav>
+
+    @* ===== Informações do livro ===== *@
+    <section class="book-hero">
+        <div class="book-hero__cover">
+            <img src="@(string.IsNullOrWhiteSpace(livro.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : livro.CapaUrl)" alt="Capa de @livro.Titulo" />
+        </div>
+
+        <div class="book-hero__info">
+            @if (!string.IsNullOrWhiteSpace(livro.Genero))
+            {
+                <a class="chip chip--sm" asp-controller="Books" asp-action="Index" asp-route-genero="@livro.Genero">@livro.Genero</a>
+            }
+            <h1 class="book-hero__title">@livro.Titulo</h1>
+            <p class="book-hero__author">por <strong>@livro.Autor</strong></p>
+
+            <div class="rating-summary">
+                <span class="rating-summary__value">@(livro.TotalReviews > 0 ? livro.MediaAvaliacoes.ToString("0.0") : "–")</span>
+                <div>
+                    <partial name="_Stars" model="livro.MediaAvaliacoes" />
+                    <small>@livro.TotalReviews @(livro.TotalReviews == 1 ? "avaliação" : "avaliações")</small>
+                </div>
+            </div>
+
+            <div class="book-hero__actions">
+                <a class="btn btn-primary" href="#avaliar"><i class="bi bi-pencil-square"></i> @(Model.MinhaReview is null ? "Avaliar livro" : "Ver minha avaliação")</a>
+                <div class="fav-inline">
+                    <partial name="_FavoriteButton" model="livro" />
+                    <span>@(livro.IsFavorito ? "Nos seus favoritos" : "Favoritar")</span>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(livro.Sinopse))
+            {
+                <div class="synopsis">
+                    <h2>Sinopse</h2>
+                    <p>@livro.Sinopse</p>
+                </div>
+            }
+        </div>
+    </section>
+
+    @* ===== Avaliações ===== *@
+    <section class="reviews-layout" id="avaliar" aria-labelledby="avaliacoes-titulo">
+        <aside class="panel review-form-panel">
+            @if (!User.IsAuthenticated())
+            {
+                <h2 class="panel__title">Avalie este livro</h2>
+                <p>Entre na sua conta para dar uma nota e escrever o que achou.</p>
+                <a class="btn btn-primary btn-block" asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@(detalhesUrl + "#avaliar")">Entrar para avaliar</a>
+                <p class="muted small">Não tem conta? <a asp-controller="Auth" asp-action="Register" asp-route-returnUrl="@(detalhesUrl + "#avaliar")">Crie uma gratuitamente</a>.</p>
+            }
+            else if (Model.MinhaReview is not null)
+            {
+                <h2 class="panel__title">Você já avaliou este livro</h2>
+                <partial name="_Stars" model="(double)Model.MinhaReview.Nota" />
+                <p class="clamp-4">@Model.MinhaReview.Comentario</p>
+                <a class="btn btn-ghost btn-block" asp-controller="Reviews" asp-action="Edit" asp-route-id="@Model.MinhaReview.Id" asp-route-returnUrl="@detalhesUrl">
+                    <i class="bi bi-pencil"></i> Editar minha avaliação
+                </a>
+            }
+            else
+            {
+                <h2 class="panel__title">Escreva sua avaliação</h2>
+                <p class="muted small">Para dar uma nota, conte também o que achou do livro.</p>
+
+                @if (!string.IsNullOrWhiteSpace(reviewErro))
+                {
+                    <div class="alert alert--error alert--inline" role="alert"><i class="bi bi-exclamation-circle-fill"></i><span>@reviewErro</span></div>
+                }
+
+                <form method="post" asp-controller="Reviews" asp-action="Create" class="form" novalidate>
+                    <input type="hidden" name="LivroId" value="@livro.Id" />
+                    <partial name="_StarInput" model="Model.Form.Nota" />
+
+                    <div class="field">
+                        <label for="Comentario" class="label">Comentário <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="Comentario" name="Comentario" rows="5" class="textarea" data-counter
+                                  maxlength="@ReviewFormVM.ComentarioMax"
+                                  placeholder="O que você achou da história, dos personagens, da escrita...?"
+                                  data-val="true"
+                                  data-val-required="Escreva um comentário para publicar sua avaliação."
+                                  data-val-length="O comentário deve ter entre @ReviewFormVM.ComentarioMin e @ReviewFormVM.ComentarioMax caracteres."
+                                  data-val-length-min="@ReviewFormVM.ComentarioMin"
+                                  data-val-length-max="@ReviewFormVM.ComentarioMax">@Model.Form.Comentario</textarea>
+                        <div class="field__meta">
+                            <span class="field-validation-valid field-error" data-valmsg-for="Comentario" data-valmsg-replace="true"></span>
+                            <small class="counter" aria-live="polite"></small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block"><i class="bi bi-send"></i> Publicar avaliação</button>
+                </form>
+            }
+        </aside>
+
+        <div class="reviews-list">
+            <h2 class="section-title" id="avaliacoes-titulo">
+                <i class="bi bi-chat-square-text"></i> Avaliações
+                <span class="count-badge">@livro.TotalReviews</span>
+            </h2>
+
+            <partial name="_InlineError" model="Model.ReviewsErrorMessage" />
+
+            @if (Model.MinhaReview is not null)
+            {
+                <partial name="_ReviewItem" model="Model.MinhaReview" />
+            }
+            @foreach (var review in Model.OutrasReviews)
+            {
+                <partial name="_ReviewItem" model="review" />
+            }
+
+            @if (Model.MinhaReview is null && !Model.OutrasReviews.Any() && string.IsNullOrEmpty(Model.ReviewsErrorMessage))
+            {
+                <div class="empty-state empty-state--compact">
+                    <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                    <h3>Ainda não há avaliações</h3>
+                    <p>Seja o primeiro a contar o que achou deste livro.</p>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

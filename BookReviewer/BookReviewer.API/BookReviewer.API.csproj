@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BookReviewer.API</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Autenticação JWT e Swagger: versões do .NET 10 -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.1" />
+
+    <!--
+      Camada de dados: o Pomelo (MySQL/MariaDB) ainda não tem versão para EF Core 10.
+      A versão estável mais recente (9.0.0) exige EF Core 9.0.x, por isso Identity.EntityFrameworkCore
+      e EF Design ficam na linha 9.0.x. Todos rodam normalmente em net10.0.
+      Quando o Pomelo 10 for publicado, atualize as três referências abaixo juntas.
+    -->
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.11">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+
+    <!--
+      Correções de segurança de dependências transitivas (avisos NU1902/NU1903):
+      - Microsoft.OpenApi 2.3.0 (via Swashbuckle) → 2.7.5 (GHSA-v5pm-xwqc-g5wc)
+      - MySqlConnector 2.4.0 (via Pomelo)         → 2.6.2 (GHSA-473q-m89c-ghf8)
+    -->
+    <PackageReference Include="Microsoft.OpenApi" Version="2.7.5" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+  </ItemGroup>
+
+</Project>

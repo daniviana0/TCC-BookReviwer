@@ -1,0 +1,66 @@
+@model AdminUserDetailsVM
+@{
+    var u = Model.Usuario;
+    ViewData["Title"] = u.Nome;
+    var isAdmin = (u.Perfil ?? "").Contains(Roles.Admin);
+    var podeDesativar = u.Ativo && !isAdmin && u.Id != User.GetUserId();
+    var iniciais = string.IsNullOrWhiteSpace(u.Nome) ? "?" : u.Nome.Trim()[..1].ToUpperInvariant();
+}
+<div class="admin-stack admin-narrow">
+    <a class="back-link" asp-action="Index"><i class="bi bi-arrow-left"></i> Voltar para usuários</a>
+
+    <section class="panel user-card">
+        <span class="avatar avatar--xl" aria-hidden="true">@iniciais</span>
+        <div class="user-card__info">
+            <h2>@u.Nome</h2>
+            <p class="col-break"><i class="bi bi-envelope"></i> @u.Email</p>
+            <div class="user-card__tags">
+                <span class="badge @(isAdmin ? "badge--admin" : "")">@u.Perfil</span>
+                <span class="status @(u.Ativo ? "status--on" : "status--off")">@(u.Ativo ? "Ativo" : "Inativo")</span>
+            </div>
+        </div>
+        @if (podeDesativar)
+        {
+            <form method="post" asp-action="Deactivate" asp-route-id="@u.Id" asp-route-returnUrl="@Url.Action("Details", new { id = u.Id })"
+                  data-confirm="Desativar @u.Nome? A pessoa não conseguirá mais entrar no BookReviewer.">
+                <button type="submit" class="btn btn-ghost btn-danger-text"><i class="bi bi-person-slash"></i> Desativar usuário</button>
+            </form>
+        }
+    </section>
+
+    <div class="kpi-grid kpi-grid--3">
+        <div class="kpi"><i class="bi bi-chat-square-text"></i><div><strong>@u.TotalReviews</strong><span>Reviews</span></div></div>
+        <div class="kpi"><i class="bi bi-heart"></i><div><strong>@u.TotalFavoritos</strong><span>Favoritos</span></div></div>
+        <div class="kpi"><i class="bi bi-calendar3"></i><div><strong>@(u.DataCadastro == default ? "–" : u.DataCadastro.ToLocalTime().ToString("dd/MM/yyyy"))</strong><span>Cadastro</span></div></div>
+    </div>
+
+    <section class="panel">
+        <h2 class="panel__title"><i class="bi bi-chat-square-text"></i> Reviews do usuário</h2>
+        <partial name="_InlineError" model="Model.ReviewsErrorMessage" />
+        @if (Model.Reviews.Any())
+        {
+            <ul class="plain-list">
+                @foreach (var r in Model.Reviews)
+                {
+                    <li>
+                        <div class="plain-list__head">
+                            <a class="strong" asp-controller="Books" asp-action="Details" asp-route-id="@r.LivroId">@r.LivroTitulo</a>
+                            <partial name="_Stars" model="(double)r.Nota" />
+                            <small class="muted">@r.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")</small>
+                            <form method="post" asp-controller="Reviews" asp-action="Delete" asp-route-id="@r.Id" class="plain-list__action"
+                                  data-confirm="Excluir esta review de @u.Nome?">
+                                <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = u.Id })" />
+                                <button type="submit" class="icon-btn icon-btn--danger" title="Excluir review" aria-label="Excluir review"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
+                        <p class="clamp-3">@r.Comentario</p>
+                    </li>
+                }
+            </ul>
+        }
+        else if (string.IsNullOrEmpty(Model.ReviewsErrorMessage))
+        {
+            <p class="muted">Este usuário ainda não publicou reviews.</p>
+        }
+    </section>
+</div>

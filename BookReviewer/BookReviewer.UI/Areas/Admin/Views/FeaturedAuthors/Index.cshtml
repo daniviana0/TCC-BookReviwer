@@ -1,0 +1,50 @@
+@model AdminAuthorsIndexVM
+@{
+    ViewData["Title"] = "Gerenciar Autores em Destaque";
+}
+<div class="admin-stack">
+    <div class="admin-toolbar">
+        <p class="muted">Autores ativos aparecem no carrossel “Autores em destaque” da Home.</p>
+        <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Novo autor</a>
+    </div>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Autores.Any())
+    {
+        <div class="media-grid media-grid--sm">
+            @foreach (var a in Model.Autores)
+            {
+                <article class="media-card media-card--center @(a.Ativo ? "" : "is-muted")">
+                    <div class="media-card__avatar">
+                        <img src="@(string.IsNullOrWhiteSpace(a.ImagemUrl) ? Url.Content("~/img/sem-foto.svg") : a.ImagemUrl)" alt="Foto de @a.Nome" loading="lazy" />
+                    </div>
+                    <div class="media-card__body">
+                        <h2>@a.Nome</h2>
+                        <span class="status @(a.Ativo ? "status--on" : "status--off")">@(a.Ativo ? "Ativo" : "Inativo")</span>
+                        @if (!string.IsNullOrWhiteSpace(a.Descricao)) { <p class="clamp-3">@a.Descricao</p> }
+                    </div>
+                    <div class="media-card__actions">
+                        <form method="post" asp-action="Toggle" asp-route-id="@a.Id">
+                            <button type="submit" class="btn btn-ghost btn-sm">
+                                <i class="bi @(a.Ativo ? "bi-eye-slash" : "bi-eye")"></i> @(a.Ativo ? "Desativar" : "Ativar")
+                            </button>
+                        </form>
+                        <a class="icon-btn" asp-action="Edit" asp-route-id="@a.Id" title="Editar" aria-label="Editar @a.Nome"><i class="bi bi-pencil"></i></a>
+                        <form method="post" asp-action="Delete" asp-route-id="@a.Id" data-confirm="Excluir “@a.Nome” dos autores em destaque?">
+                            <button type="submit" class="icon-btn icon-btn--danger" title="Excluir" aria-label="Excluir @a.Nome"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-feather" aria-hidden="true"></i>
+            <h2>Nenhum autor em destaque</h2>
+            <a class="btn btn-primary" asp-action="Create">Adicionar autor</a>
+        </div>
+    }
+</div>

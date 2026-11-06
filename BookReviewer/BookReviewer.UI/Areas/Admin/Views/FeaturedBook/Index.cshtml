@@ -1,0 +1,72 @@
+@model AdminFeaturedBookVM
+@using System.Globalization
+@{
+    ViewData["Title"] = "Destaque do Mês";
+    var ptBr = CultureInfo.GetCultureInfo("pt-BR");
+    var hoje = DateTime.Now;
+    var mesTexto = hoje.ToString("MMMM 'de' yyyy", ptBr);
+    var mesAtual = char.ToUpper(mesTexto[0], ptBr) + mesTexto[1..];
+    var atual = Model.Atual?.Livro;
+}
+<div class="admin-stack admin-narrow">
+    <p class="muted">Escolha manualmente o livro exibido na seção “Destaque do mês” da Home em <strong>@mesAtual</strong>.</p>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    <section class="panel">
+        <h2 class="panel__title"><i class="bi bi-award"></i> Destaque atual</h2>
+        @if (atual is not null)
+        {
+            <div class="mini-feature mini-feature--lg">
+                <img src="@(string.IsNullOrWhiteSpace(atual.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : atual.CapaUrl)" alt="" />
+                <div>
+                    <strong>@atual.Titulo</strong>
+                    <span class="muted">@atual.Autor · @atual.Genero</span>
+                    <partial name="_Stars" model="atual.MediaAvaliacoes" />
+                    <p class="clamp-3">@atual.Sinopse</p>
+                    <small class="muted">Definido em @Model.Atual.DataDefinicao.ToLocalTime().ToString("dd/MM/yyyy 'às' HH:mm")</small>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state empty-state--compact">
+                <i class="bi bi-award" aria-hidden="true"></i>
+                <h3>Nenhum livro em destaque para @mesAtual</h3>
+                <p>Enquanto não houver destaque, a seção não aparece na Home.</p>
+            </div>
+        }
+    </section>
+
+    <form method="post" asp-action="Index" class="panel form" novalidate>
+        <h2 class="panel__title"><i class="bi bi-arrow-repeat"></i> @(atual is null ? "Definir destaque" : "Alterar destaque")</h2>
+        <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+
+        @if (Model.Livros.Any())
+        {
+            <div class="field">
+                <label asp-for="LivroId" class="label">Livro <span class="required" aria-hidden="true">*</span></label>
+                <select asp-for="LivroId" class="input input--box select">
+                    <option value="0">Selecione um livro...</option>
+                    @foreach (var l in Model.Livros)
+                    {
+                        <option value="@l.Id">@l.Titulo — @l.Autor</option>
+                    }
+                </select>
+                <span asp-validation-for="LivroId" class="field-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> Salvar destaque</button>
+            </div>
+        }
+        else
+        {
+            <p class="muted">Cadastre livros antes de escolher o destaque. <a asp-controller="Books" asp-action="Create">Cadastrar livro</a></p>
+        }
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,59 @@
+@model ProfileVM
+@{
+    ViewData["Title"] = "Meu Perfil";
+    ViewData["ShowBook"] = true;
+    var nome = Model.Perfil?.Nome ?? User.GetUserName();
+    var email = Model.Perfil?.Email ?? User.GetUserEmail();
+}
+<div class="container page-stack page-narrow">
+    <section class="profile-card">
+        <span class="avatar avatar--xl" aria-hidden="true">@User.GetInitials()</span>
+        <div class="profile-card__info">
+            <h1>@nome</h1>
+            <p><i class="bi bi-envelope"></i> @email</p>
+        </div>
+    </section>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Perfil is not null)
+    {
+        <div class="profile-stats">
+            <a class="profile-stat" asp-controller="Reviews" asp-action="Mine">
+                <i class="bi bi-chat-square-text"></i>
+                <strong>@Model.Perfil.TotalReviews</strong>
+                <span>@(Model.Perfil.TotalReviews == 1 ? "Review" : "Reviews")</span>
+            </a>
+            <a class="profile-stat" asp-controller="Favorites" asp-action="Index">
+                <i class="bi bi-heart"></i>
+                <strong>@Model.Perfil.TotalFavoritos</strong>
+                <span>@(Model.Perfil.TotalFavoritos == 1 ? "Favorito" : "Favoritos")</span>
+            </a>
+        </div>
+    }
+
+    <section aria-labelledby="minhas-titulo">
+        <div class="section-head">
+            <h2 class="section-title" id="minhas-titulo"><i class="bi bi-chat-square-text"></i> Minhas Reviews</h2>
+            <a class="link-more" asp-controller="Reviews" asp-action="Mine">Ver todas <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        @if (Model.ReviewsRecentes.Any())
+        {
+            <div class="reviews-list">
+                @foreach (var review in Model.ReviewsRecentes)
+                {
+                    <partial name="_ReviewItem" model="review" view-data="ViewData" />
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state empty-state--compact">
+                <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                <h3>Nenhuma avaliação ainda</h3>
+                <a class="btn btn-primary btn-sm" asp-controller="Books" asp-action="Index">Avaliar um livro</a>
+            </div>
+        }
+    </section>
+</div>

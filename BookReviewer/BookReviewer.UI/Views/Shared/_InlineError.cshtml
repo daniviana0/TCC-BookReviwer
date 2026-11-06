@@ -1,0 +1,8 @@
+@model string
+@if (!string.IsNullOrWhiteSpace(Model))
+{
+    <div class="alert alert--error alert--inline" role="alert">
+        <i class="bi bi-wifi-off" aria-hidden="true"></i>
+        <span>@Model</span>
+    </div>
+}

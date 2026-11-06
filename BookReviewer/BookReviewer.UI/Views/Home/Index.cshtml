@@ -1,0 +1,164 @@
+@model HomeVM
+@{
+    ViewData["Title"] = "Início";
+}
+
+@* ===== Banners (carrossel) ===== *@
+<section class="hero" aria-label="Destaques">
+    @if (Model.Banners.Any())
+    {
+        <div class="carousel carousel--hero" data-carousel data-interval="6000">
+            <div class="carousel__viewport">
+                <div class="carousel__track">
+                    @foreach (var banner in Model.Banners)
+                    {
+                        var hasLink = !string.IsNullOrWhiteSpace(banner.Link);
+                        <div class="carousel__slide hero__slide">
+                            <img src="@banner.ImagemUrl" alt="@banner.Titulo" class="hero__img" />
+                            @if (!string.IsNullOrWhiteSpace(banner.Titulo) || !string.IsNullOrWhiteSpace(banner.Descricao))
+                            {
+                                <div class="hero__caption">
+                                    <h2>@banner.Titulo</h2>
+                                    @if (!string.IsNullOrWhiteSpace(banner.Descricao)) { <p>@banner.Descricao</p> }
+                                    @if (hasLink) { <a class="btn btn-primary btn-sm" href="@banner.Link">Explorar <i class="bi bi-arrow-right"></i></a> }
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+            @if (Model.Banners.Count > 1)
+            {
+                <button class="carousel__btn carousel__btn--prev" type="button" data-prev aria-label="Banner anterior"><i class="bi bi-chevron-left"></i></button>
+                <button class="carousel__btn carousel__btn--next" type="button" data-next aria-label="Próximo banner"><i class="bi bi-chevron-right"></i></button>
+                <div class="carousel__dots" data-dots></div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="hero__fallback">
+            <div class="container hero__fallback-inner">
+                <div>
+                    <h1>Descubra, avalie e compartilhe seus livros favoritos</h1>
+                    <p>Encontre sua próxima leitura e veja o que outros leitores estão achando.</p>
+                    <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Explorar livros <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <img src="~/img/logo.png" alt="" />
+            </div>
+        </div>
+    }
+</section>
+
+@* ===== Estatísticas ===== *@
+@if (Model.Estatisticas is not null)
+{
+    <section class="stats" aria-label="Números do BookReviewer">
+        <div class="container stats__grid">
+            <div class="stat"><i class="bi bi-file-earmark-text"></i><div><strong>@Model.Estatisticas.TotalReviews.ToString("N0")</strong><span>Resenhas publicadas</span></div></div>
+            <div class="stat"><i class="bi bi-book"></i><div><strong>@Model.Estatisticas.TotalLivros.ToString("N0")</strong><span>Livros catalogados</span></div></div>
+            <div class="stat"><i class="bi bi-people"></i><div><strong>@Model.Estatisticas.TotalUsuarios.ToString("N0")</strong><span>Leitores</span></div></div>
+            <div class="stat"><i class="bi bi-bookmarks"></i><div><strong>@Model.Estatisticas.TotalGeneros.ToString("N0")</strong><span>Gêneros</span></div></div>
+        </div>
+    </section>
+}
+
+<div class="container page-stack">
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @* ===== Destaque do mês ===== *@
+    @if (Model.DestaqueDoMes is not null)
+    {
+        var d = Model.DestaqueDoMes;
+        <section aria-labelledby="destaque-titulo">
+            <h2 class="section-title" id="destaque-titulo"><i class="bi bi-award"></i> Destaque do mês</h2>
+            <article class="feature-card">
+                <a class="feature-card__cover" asp-controller="Books" asp-action="Details" asp-route-id="@d.Id" tabindex="-1" aria-hidden="true">
+                    <img src="@(string.IsNullOrWhiteSpace(d.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : d.CapaUrl)" alt="" />
+                </a>
+                <div class="feature-card__body">
+                    <h3>@d.Titulo</h3>
+                    <p class="feature-card__author">@d.Autor</p>
+                    <div class="rating-line">
+                        <partial name="_Stars" model="d.MediaAvaliacoes" />
+                        <span>@d.MediaAvaliacoes.ToString("0.0") · @d.TotalReviews @(d.TotalReviews == 1 ? "avaliação" : "avaliações")</span>
+                    </div>
+                    <p class="feature-card__text clamp-4">@d.Sinopse</p>
+                    <a class="btn btn-primary" asp-controller="Books" asp-action="Details" asp-route-id="@d.Id">Ver livro</a>
+                </div>
+            </article>
+        </section>
+    }
+
+    @* ===== Livros ===== *@
+    @if (Model.Livros.Any())
+    {
+        <section aria-labelledby="livros-titulo">
+            <div class="section-head">
+                <h2 class="section-title" id="livros-titulo"><i class="bi bi-book"></i> Livros</h2>
+                <a class="link-more" asp-controller="Books" asp-action="Index">Ver todos <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="book-grid">
+                @foreach (var livro in Model.Livros.Take(8))
+                {
+                    <partial name="_BookCard" model="livro" />
+                }
+            </div>
+        </section>
+    }
+
+    @* ===== Autores em destaque + Últimas avaliações ===== *@
+    @if (Model.AutoresDestaque.Any() || Model.UltimasReviews.Any())
+    {
+        <div class="split">
+            @if (Model.AutoresDestaque.Any())
+            {
+                <section class="panel" aria-labelledby="autores-titulo">
+                    <h2 class="section-title" id="autores-titulo"><i class="bi bi-feather"></i> Autores em destaque</h2>
+                    <div class="carousel carousel--authors" data-carousel data-interval="4000">
+                        <div class="carousel__viewport">
+                            <div class="carousel__track">
+                                @foreach (var autor in Model.AutoresDestaque)
+                                {
+                                    <figure class="carousel__slide author">
+                                        <img src="@(string.IsNullOrWhiteSpace(autor.ImagemUrl) ? Url.Content("~/img/sem-foto.svg") : autor.ImagemUrl)" alt="Foto de @autor.Nome" loading="lazy" />
+                                        <figcaption>
+                                            <strong>@autor.Nome</strong>
+                                            @if (!string.IsNullOrWhiteSpace(autor.Descricao)) { <small class="clamp-3">@autor.Descricao</small> }
+                                        </figcaption>
+                                    </figure>
+                                }
+                            </div>
+                        </div>
+                        @if (Model.AutoresDestaque.Count > 1)
+                        {
+                            <button class="carousel__btn carousel__btn--prev" type="button" data-prev aria-label="Autor anterior"><i class="bi bi-chevron-left"></i></button>
+                            <button class="carousel__btn carousel__btn--next" type="button" data-next aria-label="Próximo autor"><i class="bi bi-chevron-right"></i></button>
+                        }
+                    </div>
+                </section>
+            }
+
+            @if (Model.UltimasReviews.Any())
+            {
+                <section class="panel" aria-labelledby="ultimas-titulo">
+                    <h2 class="section-title" id="ultimas-titulo"><i class="bi bi-chat-heart"></i> Últimas avaliações</h2>
+                    <div class="mini-reviews">
+                        @foreach (var r in Model.UltimasReviews.Take(3))
+                        {
+                            <a class="mini-review" asp-controller="Books" asp-action="Details" asp-route-id="@r.LivroId">
+                                <img src="@(string.IsNullOrWhiteSpace(r.LivroCapaUrl) ? Url.Content("~/img/sem-capa.svg") : r.LivroCapaUrl)" alt="" loading="lazy" />
+                                <div>
+                                    <strong>@r.LivroTitulo</strong>
+                                    <partial name="_Stars" model="(double)r.Nota" />
+                                    <p class="clamp-2">@r.Comentario</p>
+                                    <small class="muted">por @r.UsuarioNome · @r.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")</small>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                </section>
+            }
+        </div>
+    }
+</div>

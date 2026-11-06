@@ -1,0 +1,32 @@
+@model MyReviewsVM
+@{
+    ViewData["Title"] = "Minhas Reviews";
+    ViewData["ShowBook"] = true;
+}
+<div class="container page-stack page-narrow">
+    <header class="page-head">
+        <h1 class="page-title"><i class="bi bi-chat-square-text"></i> Minhas Reviews</h1>
+        <p class="page-subtitle">Todas as avaliações que você publicou.</p>
+    </header>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Reviews.Any())
+    {
+        <div class="reviews-list">
+            @foreach (var review in Model.Reviews)
+            {
+                <partial name="_ReviewItem" model="review" view-data="ViewData" />
+            }
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            <h2>Você ainda não avaliou nenhum livro</h2>
+            <p>Escolha um livro, dê sua nota e conte o que achou.</p>
+            <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Explorar livros</a>
+        </div>
+    }
+</div>

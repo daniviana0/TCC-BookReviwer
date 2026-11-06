@@ -1,0 +1,22 @@
+@model BookDto
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var label = Model.IsFavorito ? $"Remover {Model.Titulo} dos favoritos" : $"Adicionar {Model.Titulo} aos favoritos";
+}
+@if (User.IsAuthenticated())
+{
+    <form method="post" asp-controller="Favorites" asp-action="@(Model.IsFavorito ? "Remove" : "Add")" class="fav-form">
+        <input type="hidden" name="bookId" value="@Model.Id" />
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" class="fav-btn @(Model.IsFavorito ? "is-active" : "")" aria-label="@label" title="@label" aria-pressed="@(Model.IsFavorito ? "true" : "false")">
+            <i class="bi @(Model.IsFavorito ? "bi-heart-fill" : "bi-heart")" aria-hidden="true"></i>
+        </button>
+    </form>
+}
+else
+{
+    <a class="fav-btn" asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@returnUrl"
+       aria-label="Entre para favoritar @Model.Titulo" title="Entre para favoritar">
+        <i class="bi bi-heart" aria-hidden="true"></i>
+    </a>
+}

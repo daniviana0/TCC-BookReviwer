@@ -1,0 +1,3 @@
+@model string
+@* Miniatura de imagem (capa/banner/autor) com fallback *@
+<img class="admin-thumb" src="@(string.IsNullOrWhiteSpace(Model) ? Url.Content("~/img/sem-capa.svg") : Model)" alt="" loading="lazy" />

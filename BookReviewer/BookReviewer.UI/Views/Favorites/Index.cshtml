@@ -1,0 +1,52 @@
+@model FavoritesVM
+@{
+    ViewData["Title"] = "Meus Favoritos";
+}
+<div class="container page-stack">
+    <header class="page-head">
+        <h1 class="page-title"><i class="bi bi-heart"></i> Meus Favoritos</h1>
+        <p class="page-subtitle">Aqui estão os livros que você adicionou aos favoritos.</p>
+    </header>
+
+    <partial name="_InlineError" model="Model.ErrorMessage" />
+
+    @if (Model.Livros.Any())
+    {
+        <div class="fav-grid">
+            @foreach (var livro in Model.Livros)
+            {
+                <article class="fav-card">
+                    <a class="fav-card__cover" asp-controller="Books" asp-action="Details" asp-route-id="@livro.Id" tabindex="-1" aria-hidden="true">
+                        <img src="@(string.IsNullOrWhiteSpace(livro.CapaUrl) ? Url.Content("~/img/sem-capa.svg") : livro.CapaUrl)" alt="" loading="lazy" />
+                    </a>
+                    <div class="fav-card__body">
+                        <h2 class="fav-card__title"><a asp-controller="Books" asp-action="Details" asp-route-id="@livro.Id">@livro.Titulo</a></h2>
+                        <p class="fav-card__author">@livro.Autor</p>
+                        <partial name="_Stars" model="livro.MediaAvaliacoes" />
+                        <div class="fav-card__actions">
+                            <a class="btn btn-ghost btn-sm" asp-controller="Books" asp-action="Details" asp-route-id="@livro.Id">Ver livro</a>
+                            <form method="post" asp-action="Remove" data-confirm="Remover “@livro.Titulo” dos favoritos?">
+                                <input type="hidden" name="bookId" value="@livro.Id" />
+                                <button type="submit" class="fav-btn is-active" aria-label="Remover @livro.Titulo dos favoritos" title="Remover dos favoritos">
+                                    <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+        <div class="center">
+            <a class="btn btn-soft btn-lg" asp-controller="Books" asp-action="Index">Explorar mais livros</a>
+        </div>
+    }
+    else if (string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="empty-state">
+            <i class="bi bi-heart" aria-hidden="true"></i>
+            <h2>Sua lista de favoritos está vazia</h2>
+            <p>Toque no coração de um livro para guardá-lo aqui.</p>
+            <a class="btn btn-primary" asp-controller="Books" asp-action="Index">Explorar livros</a>
+        </div>
+    }
+</div>

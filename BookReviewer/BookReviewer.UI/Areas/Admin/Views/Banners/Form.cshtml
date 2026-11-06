@@ -1,0 +1,51 @@
+@model AdminBannerFormVM
+@{
+    ViewData["Title"] = Model.IsEdit ? "Editar banner" : "Novo banner";
+}
+<div class="admin-stack admin-narrow">
+    <a class="back-link" asp-action="Index"><i class="bi bi-arrow-left"></i> Voltar para banners</a>
+
+    <form method="post" asp-action="@(Model.IsEdit ? "Edit" : "Create")" asp-route-id="@Model.Id"
+          enctype="multipart/form-data" class="panel form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+        <input type="hidden" asp-for="ImagemAtualUrl" />
+
+        <partial name="_ImageInput" model='new ImageInputVM { Field = "Imagem", Label = "Imagem do banner", CurrentUrl = Model.ImagemAtualUrl, Required = !Model.IsEdit, Hint = "Formato horizontal (ex.: 1600×420) · JPG, PNG, WEBP ou GIF · até 5 MB" }' />
+
+        <div class="field">
+            <label asp-for="Titulo" class="label">Título <span class="required" aria-hidden="true">*</span></label>
+            <input asp-for="Titulo" class="input input--box" maxlength="120" />
+            <span asp-validation-for="Titulo" class="field-error"></span>
+        </div>
+
+        <div class="field">
+            <label asp-for="Descricao" class="label"></label>
+            <textarea asp-for="Descricao" rows="3" class="textarea textarea--sm" maxlength="300" data-counter></textarea>
+            <div class="field__meta">
+                <span asp-validation-for="Descricao" class="field-error"></span>
+                <small class="counter" aria-live="polite"></small>
+            </div>
+        </div>
+
+        <div class="field">
+            <label asp-for="Link" class="label"></label>
+            <input asp-for="Link" class="input input--box" maxlength="300" placeholder="/Books?genero=Romance" />
+            <small class="muted">Para onde o botão “Explorar” do banner leva. Deixe vazio para não exibir botão.</small>
+            <span asp-validation-for="Link" class="field-error"></span>
+        </div>
+
+        <label class="check">
+            <input asp-for="Ativo" />
+            <span>Exibir este banner na Home</span>
+        </label>
+
+        <div class="form-actions">
+            <a class="btn btn-ghost" asp-action="Index">Cancelar</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> @(Model.IsEdit ? "Salvar alterações" : "Cadastrar banner")</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

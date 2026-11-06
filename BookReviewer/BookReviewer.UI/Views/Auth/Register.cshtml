@@ -1,0 +1,59 @@
+@model RegisterVM
+@{
+    ViewData["Title"] = "Criar conta";
+    ViewData["ReturnUrl"] = Model.ReturnUrl;
+}
+<div class="container auth-page">
+    <div class="auth-card">
+        <partial name="_AuthTabs" model="@("register")" />
+        <p class="auth-card__lead">Crie sua conta para avaliar livros e montar sua lista de favoritos.</p>
+
+        <form method="post" asp-action="Register" class="form" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert--error alert--inline validation-summary"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="field">
+                <label asp-for="Nome" class="label"></label>
+                <div class="input-icon input-icon--end">
+                    <input asp-for="Nome" class="input" autocomplete="name" placeholder="Como quer ser chamado(a)" />
+                    <i class="bi bi-emoji-smile" aria-hidden="true"></i>
+                </div>
+                <span asp-validation-for="Nome" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Email" class="label"></label>
+                <div class="input-icon input-icon--end">
+                    <input asp-for="Email" class="input" autocomplete="email" placeholder="seu@email.com" />
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                </div>
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label asp-for="Senha" class="label"></label>
+                    <div class="input-icon input-icon--end">
+                        <input asp-for="Senha" class="input" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
+                        <button type="button" class="input-icon__btn" data-toggle-password aria-label="Mostrar senha"><i class="bi bi-eye"></i></button>
+                    </div>
+                    <span asp-validation-for="Senha" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="ConfirmarSenha" class="label"></label>
+                    <div class="input-icon input-icon--end">
+                        <input asp-for="ConfirmarSenha" class="input" autocomplete="new-password" placeholder="Repita a senha" />
+                        <i class="bi bi-lock" aria-hidden="true"></i>
+                    </div>
+                    <span asp-validation-for="ConfirmarSenha" class="field-error"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Criar conta</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

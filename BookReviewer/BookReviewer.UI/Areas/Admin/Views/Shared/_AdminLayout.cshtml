@@ -1,0 +1,69 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "is-active" : "";
+}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Admin · BookReviewer</title>
+    <link rel="icon" type="image/png" href="~/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu da administração">
+        <a class="admin-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+            <img src="~/img/logo.png" alt="" />
+            <span>Admin</span>
+        </a>
+
+        <nav class="admin-nav">
+            <a class="@Active("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            <a class="@Active("Books")" asp-area="Admin" asp-controller="Books" asp-action="Index"><i class="bi bi-book"></i> Livros</a>
+            <a class="@Active("Reviews")" asp-area="Admin" asp-controller="Reviews" asp-action="Index"><i class="bi bi-chat-square-text"></i> Reviews</a>
+            <a class="@Active("Users")" asp-area="Admin" asp-controller="Users" asp-action="Index"><i class="bi bi-people"></i> Usuários</a>
+            <span class="admin-nav__label">Home</span>
+            <a class="@Active("Banners")" asp-area="Admin" asp-controller="Banners" asp-action="Index"><i class="bi bi-images"></i> Banners</a>
+            <a class="@Active("FeaturedAuthors")" asp-area="Admin" asp-controller="FeaturedAuthors" asp-action="Index"><i class="bi bi-feather"></i> Autores em destaque</a>
+            <a class="@Active("FeaturedBook")" asp-area="Admin" asp-controller="FeaturedBook" asp-action="Index"><i class="bi bi-award"></i> Destaque do mês</a>
+        </nav>
+
+        <a class="admin-nav__site" asp-area="" asp-controller="Home" asp-action="Index"><i class="bi bi-box-arrow-up-left"></i> Ver site</a>
+    </aside>
+    <div class="admin-backdrop" data-admin-close></div>
+
+    <div class="admin-main">
+        <header class="admin-topbar">
+            <button class="admin-toggle" type="button" data-admin-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Abrir menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <h1 class="admin-topbar__title">@ViewData["Title"]</h1>
+            <div class="admin-topbar__user">
+                <span class="avatar" aria-hidden="true">@User.GetInitials()</span>
+                <span class="admin-topbar__name">@User.GetUserName()</span>
+                <form asp-area="" asp-controller="Auth" asp-action="Logout" method="post">
+                    <button type="submit" class="btn btn-ghost btn-sm" title="Sair"><i class="bi bi-box-arrow-right"></i><span class="admin-hide-sm"> Sair</span></button>
+                </form>
+            </div>
+        </header>
+
+        <main id="conteudo" class="admin-content">
+            <partial name="_Alerts" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,25 @@
+@{
+    var sucesso = TempData[TempDataKeys.Success] as string;
+    var erro = TempData[TempDataKeys.Error] as string;
+}
+@if (!string.IsNullOrWhiteSpace(sucesso) || !string.IsNullOrWhiteSpace(erro))
+{
+    <div class="container toast-area" aria-live="polite">
+        @if (!string.IsNullOrWhiteSpace(sucesso))
+        {
+            <div class="alert alert--success" role="status">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <span>@sucesso</span>
+                <button type="button" class="alert__close" aria-label="Fechar" data-dismiss-alert><i class="bi bi-x-lg"></i></button>
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(erro))
+        {
+            <div class="alert alert--error" role="alert">
+                <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                <span>@erro</span>
+                <button type="button" class="alert__close" aria-label="Fechar" data-dismiss-alert><i class="bi bi-x-lg"></i></button>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,59 @@
+@model ReviewDto
+@{
+    var isMine = User.IsAuthenticated() && Model.UsuarioId == User.GetUserId();
+    var showBook = ViewData["ShowBook"] as bool? ?? false;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var iniciais = string.IsNullOrWhiteSpace(Model.UsuarioNome) ? "?" : Model.UsuarioNome.Trim()[..1].ToUpperInvariant();
+}
+<article class="review @(isMine ? "review--mine" : "")">
+    @if (showBook)
+    {
+        <a class="review__cover" asp-controller="Books" asp-action="Details" asp-route-id="@Model.LivroId" aria-hidden="true" tabindex="-1">
+            <img src="@(string.IsNullOrWhiteSpace(Model.LivroCapaUrl) ? Url.Content("~/img/sem-capa.svg") : Model.LivroCapaUrl)" alt="" loading="lazy" />
+        </a>
+    }
+    else
+    {
+        <span class="avatar avatar--lg" aria-hidden="true">@iniciais</span>
+    }
+
+    <div class="review__content">
+        <header class="review__header">
+            <div>
+                @if (showBook)
+                {
+                    <h3 class="review__book">
+                        <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.LivroId">@Model.LivroTitulo</a>
+                    </h3>
+                    @if (!string.IsNullOrWhiteSpace(Model.LivroAutor)) { <small class="muted">@Model.LivroAutor</small> }
+                }
+                else
+                {
+                    <strong class="review__author">@Model.UsuarioNome</strong>
+                    @if (isMine) { <span class="badge">Sua avaliação</span> }
+                }
+            </div>
+            <time class="review__date" datetime="@Model.DataCriacao.ToString("s")">
+                @Model.DataCriacao.ToLocalTime().ToString("dd/MM/yyyy")
+                @if (Model.DataAtualizacao.HasValue) { <span class="muted">(editada)</span> }
+            </time>
+        </header>
+
+        <partial name="_Stars" model="(double)Model.Nota" />
+        <p class="review__text">@Model.Comentario</p>
+
+        @if (isMine)
+        {
+            <div class="review__actions">
+                <a class="btn btn-ghost btn-sm" asp-controller="Reviews" asp-action="Edit" asp-route-id="@Model.Id" asp-route-returnUrl="@returnUrl">
+                    <i class="bi bi-pencil"></i> Editar
+                </a>
+                <form method="post" asp-controller="Reviews" asp-action="Delete" asp-route-id="@Model.Id"
+                      data-confirm="Excluir sua avaliação de “@Model.LivroTitulo”? Essa ação não pode ser desfeita.">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <button type="submit" class="btn btn-ghost btn-sm btn-danger-text"><i class="bi bi-trash"></i> Excluir</button>
+                </form>
+            </div>
+        }
+    </div>
+</article>
