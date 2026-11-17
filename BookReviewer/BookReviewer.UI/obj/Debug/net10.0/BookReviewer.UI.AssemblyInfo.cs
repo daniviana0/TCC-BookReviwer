@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BookReviewer.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4293b8be5d37466cb92e935b60191f3b4c89a42f")]
 [assembly: System.Reflection.AssemblyProductAttribute("BookReviewer.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BookReviewer.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

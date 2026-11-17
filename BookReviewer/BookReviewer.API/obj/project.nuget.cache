@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "we6tgnGbL0Q=",
+  "dgSpecHash": "CC2gus5baQs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\etec\\Downloads\\BookReviewer\\BookReviewer.API\\BookReviewer.API.csproj",
+  "projectFilePath": "C:\\Users\\etec\\Desktop\\TCC-BookReviwer\\BookReviewer\\BookReviewer.API\\BookReviewer.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\etec\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\etec\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.0\\microsoft.aspnetcore.authentication.jwtbearer.10.0.0.nupkg.sha512",

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 06/11/2026 às 15:19
+-- Tempo de geração: 17/11/2026 às 15:29
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -98,7 +98,9 @@ CREATE TABLE `aspnetuserroles` (
 
 INSERT INTO `aspnetuserroles` (`UserId`, `RoleId`) VALUES
 ('0cc94baa-c916-4f05-9680-8fb17ce363ec', 'd2935101-982b-490f-a3de-0d8613f24af5'),
-('0fe93d38-fe35-44eb-8178-71cdffc22a52', '5d7965c0-e853-49dd-a6f2-545015058142');
+('0fe93d38-fe35-44eb-8178-71cdffc22a52', '5d7965c0-e853-49dd-a6f2-545015058142'),
+('40c3d855-6673-4337-8e6c-93c204c3dc5b', '5d7965c0-e853-49dd-a6f2-545015058142'),
+('8fd4f688-49cb-4d4e-94de-4c1522047764', '5d7965c0-e853-49dd-a6f2-545015058142');
 
 -- --------------------------------------------------------
 
@@ -133,7 +135,9 @@ CREATE TABLE `aspnetusers` (
 
 INSERT INTO `aspnetusers` (`Id`, `Nome`, `Ativo`, `DataCadastro`, `UserName`, `NormalizedUserName`, `Email`, `NormalizedEmail`, `EmailConfirmed`, `PasswordHash`, `SecurityStamp`, `ConcurrencyStamp`, `PhoneNumber`, `PhoneNumberConfirmed`, `TwoFactorEnabled`, `LockoutEnd`, `LockoutEnabled`, `AccessFailedCount`) VALUES
 ('0cc94baa-c916-4f05-9680-8fb17ce363ec', 'Administrador', 1, '2026-11-06 11:10:58.777514', 'admin@bookreviewer.com', 'ADMIN@BOOKREVIEWER.COM', 'admin@bookreviewer.com', 'ADMIN@BOOKREVIEWER.COM', 1, 'AQAAAAIAAYagAAAAEA/anEDRyOJPXezjbKt2592Hk18MQqabOQztXPpUbyXkWqynFcTPrjbCu1upkj/Qrg==', 'KPXJBEC2IOTTSEW7GJWCYB7UK2KEK2ZH', '1708d513-c3e4-433b-b9a6-02b3bb1a96f0', NULL, 0, 0, NULL, 1, 0),
-('0fe93d38-fe35-44eb-8178-71cdffc22a52', 'Leitor Teste', 1, '2026-11-06 11:10:58.959466', 'leitor@bookreviewer.com', 'LEITOR@BOOKREVIEWER.COM', 'leitor@bookreviewer.com', 'LEITOR@BOOKREVIEWER.COM', 1, 'AQAAAAIAAYagAAAAEMff3ZYOIOlCh3Rl6ahApzwo1jpXoI5jOWhM06Cu4lhIZS72a7Ry5azJfHGvBtQ3Pg==', 'TFZMHD5J2LUFGLAY3QQWLYOJEEVZVZNU', 'f15852de-891b-467d-8e61-75f046121db3', NULL, 0, 0, NULL, 1, 0);
+('0fe93d38-fe35-44eb-8178-71cdffc22a52', 'Leitor Teste', 1, '2026-11-06 11:10:58.959466', 'leitor@bookreviewer.com', 'LEITOR@BOOKREVIEWER.COM', 'leitor@bookreviewer.com', 'LEITOR@BOOKREVIEWER.COM', 1, 'AQAAAAIAAYagAAAAEMff3ZYOIOlCh3Rl6ahApzwo1jpXoI5jOWhM06Cu4lhIZS72a7Ry5azJfHGvBtQ3Pg==', 'TFZMHD5J2LUFGLAY3QQWLYOJEEVZVZNU', 'f15852de-891b-467d-8e61-75f046121db3', NULL, 0, 0, NULL, 1, 0),
+('40c3d855-6673-4337-8e6c-93c204c3dc5b', 'Carlos Carrara', 1, '2026-11-17 13:50:43.978691', 'carloscarrara2008@gmail.com', 'CARLOSCARRARA2008@GMAIL.COM', 'carloscarrara2008@gmail.com', 'CARLOSCARRARA2008@GMAIL.COM', 0, 'AQAAAAIAAYagAAAAEDrtIdmP7+kJQWmTZl7DKdCZqNIuR75KUTda7u1RDQ9rtroKb2GkkvX88EIEI+AM9g==', '67UGVELFAUEYQTZRVVJF36I226BB7B5R', 'e3335022-ab76-43fa-a10d-84751f6b0e9a', NULL, 0, 0, NULL, 1, 0),
+('8fd4f688-49cb-4d4e-94de-4c1522047764', 'Maria Coelho', 1, '2026-11-17 14:01:51.852002', 'mariacoelhodias94@gmail.com', 'MARIACOELHODIAS94@GMAIL.COM', 'mariacoelhodias94@gmail.com', 'MARIACOELHODIAS94@GMAIL.COM', 0, 'AQAAAAIAAYagAAAAEHKh3AjAAu4TRhftSxaSFi7RSt4wJbYf2zZhvDwqSX7JYYet47EaL3ArkxyMdn5uNg==', 'LF2SHBAB7WQLAEEGWD7U4OHSH6I7NACU', '9655f88d-5941-4fc0-bec2-f727bf61a2f1', NULL, 0, 0, NULL, 1, 0);
 
 -- --------------------------------------------------------
 
@@ -162,6 +166,16 @@ CREATE TABLE `autoresdestaque` (
   `Ativo` tinyint(1) NOT NULL,
   `DataCadastro` datetime(6) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `autoresdestaque`
+--
+
+INSERT INTO `autoresdestaque` (`Id`, `Nome`, `Descricao`, `Imagem`, `Ativo`, `DataCadastro`) VALUES
+(1, 'Clarice Lispector', 'Escritora conhecida por sua linguagem profunda e reflexiva, explorando sentimentos, pensamentos e\r\nquestões da existência humana.', '/img/autores/87ca43a29fd0428abd0abccd095b9fae.png', 1, '2026-11-17 13:28:07.155928'),
+(2, 'Ali Hazelwood', 'Escritora conhecida por seus romances de comédia romântica, especialmente histórias ambientadas no meio acadêmico e científico. Ficou famosa pelo livro A Hipótese do Amor, que conquistou leitores no mundo todo.', '/img/autores/707b548335314df0a3c2c01e8cb6e9f2.webp', 1, '2026-11-17 13:30:40.828598'),
+(3, 'Stephen King', 'Escritor norte-americano famoso por seus livros de terror, suspense e ficção sobrenatural. É autor de grandes sucessos, como It: A Coisa, O Iluminado e Carrie, a Estranha. É considerado um dos maiores nomes da literatura de terror.', '/img/autores/25b627f05ade48d9a1bfba712a79242f.jpg', 1, '2026-11-17 13:31:43.920818'),
+(4, 'Raphael Montes', 'Escritor e roteirista brasileiro conhecido por seus livros de suspense, terror e mistério, com histórias cheias de reviravoltas e personagens intrigantes. É autor de obras como Jantar Secreto, Suicidas e Dias Perfeitos.', '/img/autores/f485b068035048fb891dbf00947f2e1b.jpg', 1, '2026-11-17 13:32:57.709255');
 
 -- --------------------------------------------------------
 
@@ -201,7 +215,7 @@ CREATE TABLE `destaquesmes` (
   `Ano` int(11) NOT NULL,
   `LivroId` int(11) NOT NULL,
   `DataDefinicao` datetime(6) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `destaquesmes`
@@ -230,7 +244,11 @@ CREATE TABLE `favoritos` (
 INSERT INTO `favoritos` (`Id`, `UsuarioId`, `LivroId`, `DataAdicionado`) VALUES
 (1, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 34, '2026-11-06 12:37:59.854539'),
 (2, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 1, '2026-11-06 12:38:10.039680'),
-(3, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 38, '2026-11-06 12:41:46.929668');
+(3, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 38, '2026-11-06 12:41:46.929668'),
+(4, '40c3d855-6673-4337-8e6c-93c204c3dc5b', 53, '2026-11-17 13:54:17.029906'),
+(5, '8fd4f688-49cb-4d4e-94de-4c1522047764', 33, '2026-11-17 14:11:50.430304'),
+(6, '8fd4f688-49cb-4d4e-94de-4c1522047764', 99, '2026-11-17 14:12:09.659984'),
+(7, '8fd4f688-49cb-4d4e-94de-4c1522047764', 76, '2026-11-17 14:18:42.162391');
 
 -- --------------------------------------------------------
 
@@ -342,7 +360,17 @@ INSERT INTO `livros` (`Id`, `Titulo`, `Autor`, `Genero`, `Sinopse`, `Capa`, `Dat
 (87, 'Morte e Vida Severina', 'João Cabral de Melo Neto', 'Vestibular', 'Retirante enfrenta a dureza da vida.', '/img/livros/8d7495e4c2004583a3640c4e8e92d8bd.jpg', '2026-11-06 14:16:30.117869'),
 (88, 'O Primo Basílio', 'Eça de Queirós', 'Vestibular', 'Adultério e costumes burgueses.', '/img/livros/c35555a61f174a61a3ac8d852ac7b131.jpg', '2026-11-06 14:17:01.103733'),
 (89, 'Olhos d\'água', 'onceição Evaristo', 'Vestibular', 'Uma coletânea composta por 15 contos que abordam a realidade de pessoas negras marginalizadas no Brasil urbano.', '/img/livros/57dc813753344dbba9f42f7f79da9331.jpg', '2026-11-06 14:17:48.349567'),
-(90, 'Negrinha', 'Monteiro Lobato', 'Vestibular', 'Denúncia do preconceito e das injustiças.', '/img/livros/6914f72c110c4f21930d1b354b1f631d.jpg', '2026-11-06 14:18:13.772361');
+(90, 'Negrinha', 'Monteiro Lobato', 'Vestibular', 'Denúncia do preconceito e das injustiças.', '/img/livros/6914f72c110c4f21930d1b354b1f631d.jpg', '2026-11-06 14:18:13.772361'),
+(91, 'Suicídas', 'Raphael Montes', 'Suspense', 'Um grupo de jovens é encontrado morto em um porão após participar de um jogo de roleta-russa. A investigação busca descobrir o que realmente aconteceu naquela noite.', '/img/livros/4c4c2bca31cc4cadbd40f9b2f0ae8ea3.jpg', '2026-11-17 13:39:56.466920'),
+(92, 'Dias Perfeitos', 'Raphael Montes', 'Suspense', 'Téo, um estudante de medicina, desenvolve uma obsessão por Clarice. Quando ela rejeita seus sentimentos, ele toma uma atitude extrema e passa a tentar controlar a vida da jovem.', '/img/livros/661cfb679fb54a0f921ab799b21cf59c.jpg', '2026-11-17 13:40:52.126138'),
+(93, 'Jantar Secreto', 'Raphael Montes', 'Suspense', 'Quatro amigos se mudam para o Rio de Janeiro e começam a organizar jantares exclusivos para pessoas ricas. Porém, o negócio esconde um segredo macabro que pode colocar suas vidas em risco.', '/img/livros/bd6f726eddc049b2aa3526891e7b51a7.jpg', '2026-11-17 13:41:56.402201'),
+(94, 'Uma Mulher no Escuro', 'Raphael Montes', 'Suspense', 'Victoria sobrevive a um crime brutal durante a infância. Anos depois, já adulta, começa a ser assombrada novamente pelo passado, enquanto tenta descobrir em quem pode confiar.', '/img/livros/5d684f9f9eb544648e2bcb4547ddf54c.jpg', '2026-11-17 13:42:34.421999'),
+(95, 'A Empregada', 'Freida McFadden', 'Suspense', 'Millie consegue emprego na casa de uma família rica, mas percebe que seus patrões escondem segredos perigosos. A situação começa a ficar cada vez mais assustadora.', '/img/livros/09118d5a04ce410aaf2d72447acd901c.jpg', '2026-11-17 13:44:15.076123'),
+(96, 'O Silêncio dos Inocentes', 'Thomas Harris', 'Suspense', 'Uma jovem agente do FBI procura a ajuda de um perigoso assassino preso para capturar outro criminoso em série.', '/img/livros/64d6bdd6925c4140b183db8848276b6a.jpg', '2026-11-17 13:45:01.607595'),
+(97, 'Garota Exemplar', 'Gillian Flynn', 'Suspense', 'No dia do aniversário de casamento, Amy desaparece misteriosamente. Seu marido passa a ser o principal suspeito, mas será que ele realmente é culpado?', '/img/livros/084a2405fda24bc69db711bee227a76d.jpg', '2026-11-17 13:46:00.701861'),
+(98, 'É Assim Que Acaba', 'Colleen Hoover', 'Romance', 'Lily conhece Ryle, um neurocirurgião por quem se apaixona, mas o relacionamento começa a revelar situações difíceis que a fazem questionar suas escolhas.', '/img/livros/71791eac7b8445a98dec069854bfc656.jpg', '2026-11-17 13:47:02.691915'),
+(99, 'O Acordo', 'Elle Kennedy', 'Romance', 'Hannah aceita ajudar Garrett a melhorar suas notas em troca de um favor. O acordo entre os dois acaba se transformando em algo inesperado.', '/img/livros/9737dbec55e54db5bacabda6107b6be8.jpg', '2026-11-17 13:47:43.277132'),
+(100, 'Teto Para Dois', 'Beth O\'Leary', 'Romance', 'Tiffy e Leon dividem o mesmo apartamento, mas em horários diferentes. Mesmo sem se conhecerem pessoalmente, começam a desenvolver uma conexão por meio de bilhetes.', '/img/livros/9a56c437cd9e403898a6c1f7918942ba.jpg', '2026-11-17 13:48:21.669483');
 
 -- --------------------------------------------------------
 
@@ -358,14 +386,15 @@ CREATE TABLE `reviews` (
   `Nota` int(11) NOT NULL,
   `DataCriacao` datetime(6) NOT NULL,
   `DataAtualizacao` datetime(6) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `reviews`
 --
 
 INSERT INTO `reviews` (`Id`, `UsuarioId`, `LivroId`, `Comentario`, `Nota`, `DataCriacao`, `DataAtualizacao`) VALUES
-(1, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 38, 'Duna apresenta uma história profunda e criativa, misturando ficção científica, política e aventura. A leitura exige atenção, mas vale a pena pelo universo fascinante.', 5, '2026-11-06 12:40:50.448151', NULL);
+(1, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 38, 'Duna apresenta uma história profunda e criativa, misturando ficção científica, política e aventura. A leitura exige atenção, mas vale a pena pelo universo fascinante.', 5, '2026-11-06 12:40:50.448151', NULL),
+(2, '40c3d855-6673-4337-8e6c-93c204c3dc5b', 75, 'Livro muito completo e recheado de elementos característicos da sociedade brasileira, correlacionando diversos estilos da literatura tornado a obra de fácil entendimento mas com profundidade exemplar... Realmente excepcional!', 4, '2026-11-17 13:53:23.552523', NULL);
 
 --
 -- Índices para tabelas despejadas
@@ -485,7 +514,7 @@ ALTER TABLE `aspnetuserclaims`
 -- AUTO_INCREMENT de tabela `autoresdestaque`
 --
 ALTER TABLE `autoresdestaque`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de tabela `banners`
@@ -497,25 +526,25 @@ ALTER TABLE `banners`
 -- AUTO_INCREMENT de tabela `destaquesmes`
 --
 ALTER TABLE `destaquesmes`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de tabela `favoritos`
 --
 ALTER TABLE `favoritos`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de tabela `livros`
 --
 ALTER TABLE `livros`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=91;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
 
 --
 -- AUTO_INCREMENT de tabela `reviews`
 --
 ALTER TABLE `reviews`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Restrições para tabelas despejadas
