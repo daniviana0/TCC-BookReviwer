@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 17/11/2026 às 15:29
+-- Tempo de geração: 18/11/2026 às 18:48
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -98,6 +98,7 @@ CREATE TABLE `aspnetuserroles` (
 
 INSERT INTO `aspnetuserroles` (`UserId`, `RoleId`) VALUES
 ('0cc94baa-c916-4f05-9680-8fb17ce363ec', 'd2935101-982b-490f-a3de-0d8613f24af5'),
+('0e8e1ca1-61f0-4170-b8f2-35295c667c1e', '5d7965c0-e853-49dd-a6f2-545015058142'),
 ('0fe93d38-fe35-44eb-8178-71cdffc22a52', '5d7965c0-e853-49dd-a6f2-545015058142'),
 ('40c3d855-6673-4337-8e6c-93c204c3dc5b', '5d7965c0-e853-49dd-a6f2-545015058142'),
 ('8fd4f688-49cb-4d4e-94de-4c1522047764', '5d7965c0-e853-49dd-a6f2-545015058142');
@@ -135,9 +136,10 @@ CREATE TABLE `aspnetusers` (
 
 INSERT INTO `aspnetusers` (`Id`, `Nome`, `Ativo`, `DataCadastro`, `UserName`, `NormalizedUserName`, `Email`, `NormalizedEmail`, `EmailConfirmed`, `PasswordHash`, `SecurityStamp`, `ConcurrencyStamp`, `PhoneNumber`, `PhoneNumberConfirmed`, `TwoFactorEnabled`, `LockoutEnd`, `LockoutEnabled`, `AccessFailedCount`) VALUES
 ('0cc94baa-c916-4f05-9680-8fb17ce363ec', 'Administrador', 1, '2026-11-06 11:10:58.777514', 'admin@bookreviewer.com', 'ADMIN@BOOKREVIEWER.COM', 'admin@bookreviewer.com', 'ADMIN@BOOKREVIEWER.COM', 1, 'AQAAAAIAAYagAAAAEA/anEDRyOJPXezjbKt2592Hk18MQqabOQztXPpUbyXkWqynFcTPrjbCu1upkj/Qrg==', 'KPXJBEC2IOTTSEW7GJWCYB7UK2KEK2ZH', '1708d513-c3e4-433b-b9a6-02b3bb1a96f0', NULL, 0, 0, NULL, 1, 0),
+('0e8e1ca1-61f0-4170-b8f2-35295c667c1e', 'Daniel Viana', 1, '2026-11-18 17:45:48.064536', 'danivianadecarvalho@gmail.com', 'DANIVIANADECARVALHO@GMAIL.COM', 'danivianadecarvalho@gmail.com', 'DANIVIANADECARVALHO@GMAIL.COM', 0, 'AQAAAAIAAYagAAAAELPHuMSE7bDFBCBBovxhlPdZRF7FrfURI9+O8BS0QTwdIQ/HMau/kcuyq/0cvHA+DQ==', 'ABEUFBFO3G3YNAGTDDMG7YOQXILWZM7T', 'e7b2da81-9465-4f5c-84d1-7d9033a64739', NULL, 0, 0, NULL, 1, 0),
 ('0fe93d38-fe35-44eb-8178-71cdffc22a52', 'Leitor Teste', 1, '2026-11-06 11:10:58.959466', 'leitor@bookreviewer.com', 'LEITOR@BOOKREVIEWER.COM', 'leitor@bookreviewer.com', 'LEITOR@BOOKREVIEWER.COM', 1, 'AQAAAAIAAYagAAAAEMff3ZYOIOlCh3Rl6ahApzwo1jpXoI5jOWhM06Cu4lhIZS72a7Ry5azJfHGvBtQ3Pg==', 'TFZMHD5J2LUFGLAY3QQWLYOJEEVZVZNU', 'f15852de-891b-467d-8e61-75f046121db3', NULL, 0, 0, NULL, 1, 0),
 ('40c3d855-6673-4337-8e6c-93c204c3dc5b', 'Carlos Carrara', 1, '2026-11-17 13:50:43.978691', 'carloscarrara2008@gmail.com', 'CARLOSCARRARA2008@GMAIL.COM', 'carloscarrara2008@gmail.com', 'CARLOSCARRARA2008@GMAIL.COM', 0, 'AQAAAAIAAYagAAAAEDrtIdmP7+kJQWmTZl7DKdCZqNIuR75KUTda7u1RDQ9rtroKb2GkkvX88EIEI+AM9g==', '67UGVELFAUEYQTZRVVJF36I226BB7B5R', 'e3335022-ab76-43fa-a10d-84751f6b0e9a', NULL, 0, 0, NULL, 1, 0),
-('8fd4f688-49cb-4d4e-94de-4c1522047764', 'Maria Coelho', 1, '2026-11-17 14:01:51.852002', 'mariacoelhodias94@gmail.com', 'MARIACOELHODIAS94@GMAIL.COM', 'mariacoelhodias94@gmail.com', 'MARIACOELHODIAS94@GMAIL.COM', 0, 'AQAAAAIAAYagAAAAEHKh3AjAAu4TRhftSxaSFi7RSt4wJbYf2zZhvDwqSX7JYYet47EaL3ArkxyMdn5uNg==', 'LF2SHBAB7WQLAEEGWD7U4OHSH6I7NACU', '9655f88d-5941-4fc0-bec2-f727bf61a2f1', NULL, 0, 0, NULL, 1, 0);
+('8fd4f688-49cb-4d4e-94de-4c1522047764', 'Maria Coelho', 1, '2026-11-17 14:01:51.852002', 'mariacoelhodias94@gmail.com', 'MARIACOELHODIAS94@GMAIL.COM', 'mariacoelhodias94@gmail.com', 'MARIACOELHODIAS94@GMAIL.COM', 0, 'AQAAAAIAAYagAAAAEHKh3AjAAu4TRhftSxaSFi7RSt4wJbYf2zZhvDwqSX7JYYet47EaL3ArkxyMdn5uNg==', 'LF2SHBAB7WQLAEEGWD7U4OHSH6I7NACU', '0510685e-1800-41a5-8879-c7d723e44819', NULL, 0, 0, NULL, 1, 0);
 
 -- --------------------------------------------------------
 
@@ -172,10 +174,11 @@ CREATE TABLE `autoresdestaque` (
 --
 
 INSERT INTO `autoresdestaque` (`Id`, `Nome`, `Descricao`, `Imagem`, `Ativo`, `DataCadastro`) VALUES
-(1, 'Clarice Lispector', 'Escritora conhecida por sua linguagem profunda e reflexiva, explorando sentimentos, pensamentos e\r\nquestões da existência humana.', '/img/autores/87ca43a29fd0428abd0abccd095b9fae.png', 1, '2026-11-17 13:28:07.155928'),
-(2, 'Ali Hazelwood', 'Escritora conhecida por seus romances de comédia romântica, especialmente histórias ambientadas no meio acadêmico e científico. Ficou famosa pelo livro A Hipótese do Amor, que conquistou leitores no mundo todo.', '/img/autores/707b548335314df0a3c2c01e8cb6e9f2.webp', 1, '2026-11-17 13:30:40.828598'),
-(3, 'Stephen King', 'Escritor norte-americano famoso por seus livros de terror, suspense e ficção sobrenatural. É autor de grandes sucessos, como It: A Coisa, O Iluminado e Carrie, a Estranha. É considerado um dos maiores nomes da literatura de terror.', '/img/autores/25b627f05ade48d9a1bfba712a79242f.jpg', 1, '2026-11-17 13:31:43.920818'),
-(4, 'Raphael Montes', 'Escritor e roteirista brasileiro conhecido por seus livros de suspense, terror e mistério, com histórias cheias de reviravoltas e personagens intrigantes. É autor de obras como Jantar Secreto, Suicidas e Dias Perfeitos.', '/img/autores/f485b068035048fb891dbf00947f2e1b.jpg', 1, '2026-11-17 13:32:57.709255');
+(1, 'Clarice Lispector', 'Referência na literatura introspectiva e existencialista.', '/img/autores/87ca43a29fd0428abd0abccd095b9fae.png', 1, '2026-11-17 13:28:07.155928'),
+(2, 'Ali Hazelwood', 'Referência em comédias românticas contemporâneas.', '/img/autores/707b548335314df0a3c2c01e8cb6e9f2.webp', 1, '2026-11-17 13:30:40.828598'),
+(3, 'Stephen King', 'Referência mundial na literatura de terror.', '/img/autores/25b627f05ade48d9a1bfba712a79242f.jpg', 1, '2026-11-17 13:31:43.920818'),
+(4, 'Raphael Montes', 'Referência brasileira em suspense, terror e mistério.', '/img/autores/f485b068035048fb891dbf00947f2e1b.jpg', 1, '2026-11-17 13:32:57.709255'),
+(5, 'Agatha Christie', 'Referência mundial em romances policiais.', '/img/autores/75fcf77eb5ef4595ab4045c09640a8ba.jpg', 1, '2026-11-18 16:42:31.326860');
 
 -- --------------------------------------------------------
 
@@ -198,10 +201,9 @@ CREATE TABLE `banners` (
 --
 
 INSERT INTO `banners` (`Id`, `Titulo`, `Descricao`, `Imagem`, `Link`, `Ativo`, `DataCadastro`) VALUES
-(10, 'ㅤ', NULL, '/img/banners/2b6540a41dd94161b72ff1d1328acf99.png', NULL, 1, '2026-11-06 12:19:38.900541'),
-(11, 'ㅤ', NULL, '/img/banners/3ecf231edbb044218069402c3308b90c.png', NULL, 1, '2026-11-06 12:21:28.248571'),
-(12, 'ㅤ', NULL, '/img/banners/d33ab95cd82a42d097982ad584961894.png', NULL, 1, '2026-11-06 12:24:09.446381'),
-(13, 'ㅤ', NULL, '/img/banners/37510508293b41419673ce20957e5b8c.png', NULL, 1, '2026-11-06 12:27:04.421538');
+(16, 'ㅤ', NULL, '/img/banners/01d3d9810b5741259127cef950ff66b7.png', NULL, 1, '2026-11-18 17:08:45.862412'),
+(18, 'ㅤ', NULL, '/img/banners/72499df691204ad78b438b3820bcd65b.png', NULL, 1, '2026-11-18 17:15:37.000292'),
+(19, 'ㅤ', NULL, '/img/banners/2de3fb445f624b30826667d96bbb2858.png', NULL, 1, '2026-11-18 17:26:44.453443');
 
 -- --------------------------------------------------------
 
@@ -248,7 +250,8 @@ INSERT INTO `favoritos` (`Id`, `UsuarioId`, `LivroId`, `DataAdicionado`) VALUES
 (4, '40c3d855-6673-4337-8e6c-93c204c3dc5b', 53, '2026-11-17 13:54:17.029906'),
 (5, '8fd4f688-49cb-4d4e-94de-4c1522047764', 33, '2026-11-17 14:11:50.430304'),
 (6, '8fd4f688-49cb-4d4e-94de-4c1522047764', 99, '2026-11-17 14:12:09.659984'),
-(7, '8fd4f688-49cb-4d4e-94de-4c1522047764', 76, '2026-11-17 14:18:42.162391');
+(7, '8fd4f688-49cb-4d4e-94de-4c1522047764', 76, '2026-11-17 14:18:42.162391'),
+(8, '0e8e1ca1-61f0-4170-b8f2-35295c667c1e', 108, '2026-11-18 17:46:40.045565');
 
 -- --------------------------------------------------------
 
@@ -338,29 +341,29 @@ INSERT INTO `livros` (`Id`, `Titulo`, `Autor`, `Genero`, `Sinopse`, `Capa`, `Dat
 (65, 'O Vilarejo', 'Raphael Montes', 'Terror', 'Sete histórias interligadas revelam acontecimentos sombrios em um vilarejo isolado. A cada narrativa, relações entre os moradores e antigas escolhas mostram como crueldade, culpa e medo podem atravessar gerações.', '/img/livros/13e5f0dd06974d44b56096d3066e0b6e.jpg', '2026-11-06 12:05:10.334065'),
 (66, 'A Paciente Silenciosa', 'Alex Michaelides', 'Terror', 'A pintora Alicia mata o marido e nunca mais fala. Um psicoterapeuta obcecado pelo caso tenta romper o silêncio, mas sua investigação revela camadas de manipulação, memória e segredos pessoais.', '/img/livros/548400e8c1db474e93b3a14150d64cf8.jpg', '2026-11-06 12:06:00.067117'),
 (67, 'Bom Dia, Verônica', 'Raphael Montes e Ilana Casoy', 'Terror', 'Uma escrivã de polícia testemunha um acontecimento traumático e decide investigar casos ignorados por seus superiores. Ao seguir pistas até uma rede de violência, coloca a própria segurança em risco.', '/img/livros/f0c6aecd409548e78a95f95232fb21c0.jpg', '2026-11-06 12:06:24.183219'),
-(68, 'Iracema', 'Iracema', 'Vestibular', 'Romance indianista que narra o amor entre a indígena Iracema e Martim.', '/img/livros/8b4c8c54b83341c38b1a6fc52b479455.jpg', '2026-11-06 14:07:09.323358'),
-(69, 'O Cortiço', 'Aluísio Azevedo', 'Vestibular', 'Retrata a vida em um cortiço carioca e os impactos do meio social.', '/img/livros/d59e26840a0c4966821dbe1b844aa4b7.jpg', '2026-11-06 14:07:33.273959'),
-(70, 'Memórias Póstumas de Brás Cubas', 'Machado de Assis', 'Vestibular', 'Narrativa irônica feita por um defunto autor.', '/img/livros/07c3c5b87e34420f918c2f3ba09e7968.webp', '2026-11-06 14:08:06.659594'),
-(71, 'Dom Casmurro', 'Machado de Assis', 'Vestibular', 'Bentinho relembra sua vida e questiona a fidelidade de Capitu.', '/img/livros/be30a4c9325f4c90a135fde5a9ab5aa6.jpg', '2026-11-06 14:08:47.153015'),
-(72, 'Quincas Borba', 'Machado de Assis', 'Vestibular', 'Crítica à ambição humana por meio do Humanitismo.', '/img/livros/331e1fcd584b4a22b868e43a105e4ed4.jpg', '2026-11-06 14:09:27.654933'),
-(73, 'Vidas Secas', 'Graciliano Ramos', 'Vestibular', 'Família sertaneja luta contra a seca.', '/img/livros/5b9cada3704d4d04ab481b7c58390593.jpg', '2026-11-06 14:09:50.223141'),
-(74, 'São Bernardo', 'Graciliano Ramos', 'Vestibular', 'História de ascensão e fracasso emocional de Paulo Honório.', '/img/livros/1ec6685ffc034d5dbac7dd9541fe8da1.jpg', '2026-11-06 14:10:18.675247'),
-(75, 'Capitães da Areia', 'Jorge Amado', 'Vestibular', 'Meninos de rua enfrentam a exclusão social.', '/img/livros/ee7de9dd167245829993cd7f8ac75eeb.jpg', '2026-11-06 14:10:50.819485'),
-(76, 'A Hora da Estrela', 'Clarice Lispector', 'Vestibular', 'A trajetória da jovem Macabéa.', '/img/livros/dad4062600184d7a8c14bdeac067d31e.jpg', '2026-11-06 14:11:27.812563'),
-(77, 'Laços de Família', 'Clarice Lispector', 'Vestibular', 'Contos sobre relações familiares.', '/img/livros/6bb5504775bb4cd584129fc0bb3f5e27.jpg', '2026-11-06 14:11:54.686295'),
-(78, 'Sagarana', 'Guimarães Rosa', 'Vestibular', 'Contos ambientados no sertão mineiro.', '/img/livros/fc618a831161474881b13bbddda953f1.jpg', '2026-11-06 14:12:27.462360'),
-(79, 'Senhora', 'José de Alencar', 'Vestibular', 'Crítica ao casamento por interesse.', '/img/livros/decf889112c445bcb2dd017fa0d808c7.jpg', '2026-11-06 14:13:02.380813'),
-(80, 'Lucíola', 'José de Alencar', 'Vestibular', 'Amor e preconceito social.', '/img/livros/c457979ddf7a4707b195f53d38a7d5b5.jpg', '2026-11-06 14:13:30.247843'),
-(81, 'Triste Fim de Policarpo Quaresma', 'Lima Barreto', 'Vestibular', 'Sátira ao nacionalismo excessivo.', '/img/livros/53aece876e60429da9a015a83dfcc602.jpg', '2026-11-06 14:13:55.821086'),
-(82, 'Os Sertões', 'Euclides da Cunha', 'Vestibular', 'Estudo sobre Canudos.', '/img/livros/c50350e3df8c40d1a7edb2bfc36957f7.jpg', '2026-11-06 14:14:18.726713'),
-(83, 'Macunaíma', 'Mário de Andrade', 'Vestibular', 'Herói sem caráter representa o Brasil.', '/img/livros/f1ed2c9ee2984622b0ea763b4786c14f.jpg', '2026-11-06 14:14:42.441603'),
-(84, 'Amar, Verbo Intransitivo', 'Mário de Andrade', 'Vestibular', 'Educação sentimental da juventude burguesa.', '/img/livros/5510058a9bd04ff2b9c1adaaf81c6b5c.jpg', '2026-11-06 14:15:12.155146'),
-(85, 'Alguma Poesia', 'Carlos Drummond de Andrade', 'Vestibular', 'Poemas sobre cotidiano e introspecção.', '/img/livros/2a2088fdeaa541da8c4e178ffc38286c.jpg', '2026-11-06 14:15:36.005498'),
-(86, 'Claro Enigma', 'Carlos Drummond de Andrade', 'Vestibular', 'Poemas de reflexão existencial.', '/img/livros/80de1a4c0cda4f779048085e6fe75107.jpg', '2026-11-06 14:16:02.520177'),
-(87, 'Morte e Vida Severina', 'João Cabral de Melo Neto', 'Vestibular', 'Retirante enfrenta a dureza da vida.', '/img/livros/8d7495e4c2004583a3640c4e8e92d8bd.jpg', '2026-11-06 14:16:30.117869'),
-(88, 'O Primo Basílio', 'Eça de Queirós', 'Vestibular', 'Adultério e costumes burgueses.', '/img/livros/c35555a61f174a61a3ac8d852ac7b131.jpg', '2026-11-06 14:17:01.103733'),
-(89, 'Olhos d\'água', 'onceição Evaristo', 'Vestibular', 'Uma coletânea composta por 15 contos que abordam a realidade de pessoas negras marginalizadas no Brasil urbano.', '/img/livros/57dc813753344dbba9f42f7f79da9331.jpg', '2026-11-06 14:17:48.349567'),
-(90, 'Negrinha', 'Monteiro Lobato', 'Vestibular', 'Denúncia do preconceito e das injustiças.', '/img/livros/6914f72c110c4f21930d1b354b1f631d.jpg', '2026-11-06 14:18:13.772361'),
+(68, 'Iracema', 'Iracema', 'Literatura brasileira', 'Romance indianista que narra o amor entre a indígena Iracema e Martim.', '/img/livros/8b4c8c54b83341c38b1a6fc52b479455.jpg', '2026-11-06 14:07:09.323358'),
+(69, 'O Cortiço', 'Aluísio Azevedo', 'Literatura brasileira', 'Retrata a vida em um cortiço carioca e os impactos do meio social.', '/img/livros/d59e26840a0c4966821dbe1b844aa4b7.jpg', '2026-11-06 14:07:33.273959'),
+(70, 'Memórias Póstumas de Brás Cubas', 'Machado de Assis', 'Literatura brasileira', 'Narrativa irônica feita por um defunto autor.', '/img/livros/07c3c5b87e34420f918c2f3ba09e7968.webp', '2026-11-06 14:08:06.659594'),
+(71, 'Dom Casmurro', 'Machado de Assis', 'Literatura brasileira', 'Bentinho relembra sua vida e questiona a fidelidade de Capitu.', '/img/livros/be30a4c9325f4c90a135fde5a9ab5aa6.jpg', '2026-11-06 14:08:47.153015'),
+(72, 'Quincas Borba', 'Machado de Assis', 'Literatura brasileira', 'Crítica à ambição humana por meio do Humanitismo.', '/img/livros/331e1fcd584b4a22b868e43a105e4ed4.jpg', '2026-11-06 14:09:27.654933'),
+(73, 'Vidas Secas', 'Graciliano Ramos', 'Literatura brasileira', 'Família sertaneja luta contra a seca.', '/img/livros/5b9cada3704d4d04ab481b7c58390593.jpg', '2026-11-06 14:09:50.223141'),
+(74, 'São Bernardo', 'Graciliano Ramos', 'Literatura brasileira', 'História de ascensão e fracasso emocional de Paulo Honório.', '/img/livros/1ec6685ffc034d5dbac7dd9541fe8da1.jpg', '2026-11-06 14:10:18.675247'),
+(75, 'Capitães da Areia', 'Jorge Amado', 'Literatura brasileira', 'Meninos de rua enfrentam a exclusão social.', '/img/livros/ee7de9dd167245829993cd7f8ac75eeb.jpg', '2026-11-06 14:10:50.819485'),
+(76, 'A Hora da Estrela', 'Clarice Lispector', 'Literatura brasileira', 'A trajetória da jovem Macabéa.', '/img/livros/dad4062600184d7a8c14bdeac067d31e.jpg', '2026-11-06 14:11:27.812563'),
+(77, 'Laços de Família', 'Clarice Lispector', 'Literatura brasileira', 'Contos sobre relações familiares.', '/img/livros/6bb5504775bb4cd584129fc0bb3f5e27.jpg', '2026-11-06 14:11:54.686295'),
+(78, 'Sagarana', 'Guimarães Rosa', 'Literatura brasileira', 'Contos ambientados no sertão mineiro.', '/img/livros/fc618a831161474881b13bbddda953f1.jpg', '2026-11-06 14:12:27.462360'),
+(79, 'Senhora', 'José de Alencar', 'Literatura brasileira', 'Crítica ao casamento por interesse.', '/img/livros/decf889112c445bcb2dd017fa0d808c7.jpg', '2026-11-06 14:13:02.380813'),
+(80, 'Lucíola', 'José de Alencar', 'Literatura brasileira', 'Amor e preconceito social.', '/img/livros/c457979ddf7a4707b195f53d38a7d5b5.jpg', '2026-11-06 14:13:30.247843'),
+(81, 'Triste Fim de Policarpo Quaresma', 'Lima Barreto', 'Literatura brasileira', 'Sátira ao nacionalismo excessivo.', '/img/livros/53aece876e60429da9a015a83dfcc602.jpg', '2026-11-06 14:13:55.821086'),
+(82, 'Os Sertões', 'Euclides da Cunha', 'Literatura brasileira', 'Estudo sobre Canudos.', '/img/livros/c50350e3df8c40d1a7edb2bfc36957f7.jpg', '2026-11-06 14:14:18.726713'),
+(83, 'Macunaíma', 'Mário de Andrade', 'Literatura brasileira', 'Herói sem caráter representa o Brasil.', '/img/livros/f1ed2c9ee2984622b0ea763b4786c14f.jpg', '2026-11-06 14:14:42.441603'),
+(84, 'Amar, Verbo Intransitivo', 'Mário de Andrade', 'Literatura brasileira', 'Educação sentimental da juventude burguesa.', '/img/livros/5510058a9bd04ff2b9c1adaaf81c6b5c.jpg', '2026-11-06 14:15:12.155146'),
+(85, 'Alguma Poesia', 'Carlos Drummond de Andrade', 'Literatura brasileira', 'Poemas sobre cotidiano e introspecção.', '/img/livros/2a2088fdeaa541da8c4e178ffc38286c.jpg', '2026-11-06 14:15:36.005498'),
+(86, 'Claro Enigma', 'Carlos Drummond de Andrade', 'Literatura brasileira', 'Poemas de reflexão existencial.', '/img/livros/80de1a4c0cda4f779048085e6fe75107.jpg', '2026-11-06 14:16:02.520177'),
+(87, 'Morte e Vida Severina', 'João Cabral de Melo Neto', 'Literatura brasileira', 'Retirante enfrenta a dureza da vida.', '/img/livros/8d7495e4c2004583a3640c4e8e92d8bd.jpg', '2026-11-06 14:16:30.117869'),
+(88, 'O Primo Basílio', 'Eça de Queirós', 'Literatura brasileira', 'Adultério e costumes burgueses.', '/img/livros/c35555a61f174a61a3ac8d852ac7b131.jpg', '2026-11-06 14:17:01.103733'),
+(89, 'Olhos d\'água', 'onceição Evaristo', 'Literatura brasileira', 'Uma coletânea composta por 15 contos que abordam a realidade de pessoas negras marginalizadas no Brasil urbano.', '/img/livros/57dc813753344dbba9f42f7f79da9331.jpg', '2026-11-06 14:17:48.349567'),
+(90, 'Negrinha', 'Monteiro Lobato', 'Literatura brasileira', 'Denúncia do preconceito e das injustiças.', '/img/livros/6914f72c110c4f21930d1b354b1f631d.jpg', '2026-11-06 14:18:13.772361'),
 (91, 'Suicídas', 'Raphael Montes', 'Suspense', 'Um grupo de jovens é encontrado morto em um porão após participar de um jogo de roleta-russa. A investigação busca descobrir o que realmente aconteceu naquela noite.', '/img/livros/4c4c2bca31cc4cadbd40f9b2f0ae8ea3.jpg', '2026-11-17 13:39:56.466920'),
 (92, 'Dias Perfeitos', 'Raphael Montes', 'Suspense', 'Téo, um estudante de medicina, desenvolve uma obsessão por Clarice. Quando ela rejeita seus sentimentos, ele toma uma atitude extrema e passa a tentar controlar a vida da jovem.', '/img/livros/661cfb679fb54a0f921ab799b21cf59c.jpg', '2026-11-17 13:40:52.126138'),
 (93, 'Jantar Secreto', 'Raphael Montes', 'Suspense', 'Quatro amigos se mudam para o Rio de Janeiro e começam a organizar jantares exclusivos para pessoas ricas. Porém, o negócio esconde um segredo macabro que pode colocar suas vidas em risco.', '/img/livros/bd6f726eddc049b2aa3526891e7b51a7.jpg', '2026-11-17 13:41:56.402201'),
@@ -370,7 +373,27 @@ INSERT INTO `livros` (`Id`, `Titulo`, `Autor`, `Genero`, `Sinopse`, `Capa`, `Dat
 (97, 'Garota Exemplar', 'Gillian Flynn', 'Suspense', 'No dia do aniversário de casamento, Amy desaparece misteriosamente. Seu marido passa a ser o principal suspeito, mas será que ele realmente é culpado?', '/img/livros/084a2405fda24bc69db711bee227a76d.jpg', '2026-11-17 13:46:00.701861'),
 (98, 'É Assim Que Acaba', 'Colleen Hoover', 'Romance', 'Lily conhece Ryle, um neurocirurgião por quem se apaixona, mas o relacionamento começa a revelar situações difíceis que a fazem questionar suas escolhas.', '/img/livros/71791eac7b8445a98dec069854bfc656.jpg', '2026-11-17 13:47:02.691915'),
 (99, 'O Acordo', 'Elle Kennedy', 'Romance', 'Hannah aceita ajudar Garrett a melhorar suas notas em troca de um favor. O acordo entre os dois acaba se transformando em algo inesperado.', '/img/livros/9737dbec55e54db5bacabda6107b6be8.jpg', '2026-11-17 13:47:43.277132'),
-(100, 'Teto Para Dois', 'Beth O\'Leary', 'Romance', 'Tiffy e Leon dividem o mesmo apartamento, mas em horários diferentes. Mesmo sem se conhecerem pessoalmente, começam a desenvolver uma conexão por meio de bilhetes.', '/img/livros/9a56c437cd9e403898a6c1f7918942ba.jpg', '2026-11-17 13:48:21.669483');
+(100, 'Teto Para Dois', 'Beth O\'Leary', 'Romance', 'Tiffy e Leon dividem o mesmo apartamento, mas em horários diferentes. Mesmo sem se conhecerem pessoalmente, começam a desenvolver uma conexão por meio de bilhetes.', '/img/livros/9a56c437cd9e403898a6c1f7918942ba.jpg', '2026-11-17 13:48:21.669483'),
+(101, 'A Biblioteca da Meia-Noite', 'Matt Haig', 'Ficção', 'Nora Seed encontra uma biblioteca misteriosa onde cada livro representa uma vida diferente que ela poderia ter vivido.', '/img/livros/e289e70cd70b4ad29e91fb4ed20c074e.webp', '2026-11-18 15:12:35.079523'),
+(102, 'A Menina que Roubava Livros', 'Markus Zusak', 'Ficção', 'Durante a Segunda Guerra Mundial, uma menina encontra nos livros uma forma de enfrentar as dificuldades da vida na Alemanha nazista.', '/img/livros/14a5e265bdc94cf18e3dfa07440dc645.jpg', '2026-11-18 15:13:37.507260'),
+(103, 'A Metamorfose', 'Franz Kafka', 'Drama', 'Gregor Samsa acorda transformado em uma criatura monstruosa e precisa lidar com as mudanças em sua relação com a família.', '/img/livros/a2e47140f56242c68ab1a94d6b4f2ff0.jpg', '2026-11-18 15:14:53.477121'),
+(104, 'A Seleção', 'Kiera Cass', 'Romance', 'Em um reino dividido por castas, 35 jovens participam de uma competição para conquistar o coração do príncipe.', '/img/livros/889641e1bd974f879b63a582ddc70b08.jpg', '2026-11-18 15:15:22.123672'),
+(105, 'As Crônicas de Nárnia', 'C. S. Lewis', 'Fantasia', 'Um grupo de crianças descobre um mundo mágico habitado por criaturas fantásticas e envolvido em grandes conflitos.', '/img/livros/5ef1bb8e44f04fbea3deeee8035cab25.jpg', '2026-11-18 15:16:00.600716'),
+(106, 'As Vantagens de Ser Invisível', 'Stephen Chbosky', 'Drama', 'Por meio de cartas, um adolescente tímido relata suas experiências com amizade, amadurecimento e os desafios da juventude.', '/img/livros/ff463f3588274971abfeb991e85f03a9.webp', '2026-11-18 15:16:56.777199'),
+(107, 'Extraordinário', 'R. J. Palacio', 'Drama', 'Auggie, um garoto que nasceu com uma condição facial rara, enfrenta o desafio de frequentar uma escola pela primeira vez.', '/img/livros/3d6de4697f4549df8aed0fc5372bb14e.jpg', '2026-11-18 15:17:30.968743'),
+(108, 'O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 'Fantasia', 'Um piloto conhece um pequeno príncipe vindo de outro planeta e aprende com ele sobre amizade, amor e os valores da vida.', '/img/livros/8064e4c814cf44978271da9a4a32684f.jpg', '2026-11-18 15:17:59.764288'),
+(109, 'O Código Da Vinci', 'Dan Brown', 'Suspense', 'Após um assassinato no Museu do Louvre, um simbologista se envolve em uma investigação repleta de enigmas, códigos e segredos históricos.', '/img/livros/a8cecff21cf4482d9da095dc70248d9c.jpg', '2026-11-18 15:18:34.189345'),
+(110, 'Quarto de Despejo', 'Carolina Maria de Jesus', 'Literatura brasileira', 'Em forma de diário, Carolina Maria de Jesus registra sua experiência como mulher negra, mãe e moradora de uma favela na cidade de São Paulo.', '/img/livros/02aca010214f443f9e7483ab9e4c7aa0.jpg', '2026-11-18 15:19:28.080839'),
+(111, 'Torto Arado', 'Itamar Vieira Junior', 'Literatura brasileira', 'As irmãs Bibiana e Belonísia vivem em uma comunidade rural da Bahia, onde enfrentam desigualdades sociais e conflitos ligados à terra e à ancestralidade.', '/img/livros/fd16a3c517e449a9ad98d6e5f2b5962f.jpg', '2026-11-18 15:19:57.343677'),
+(112, 'A Escrava Isaura', 'Bernardo Guimarães', 'Literatura brasileira', 'Isaura, uma jovem escravizada de origem branca, enfrenta as injustiças da escravidão e luta por liberdade.', '/img/livros/6832d0df87524732a10fae7c273a3fd5.jpg', '2026-11-18 15:20:31.120129'),
+(113, 'A Revolução dos Bichos', 'George Orwell', 'Ficção', 'Os animais de uma fazenda se revoltam contra os humanos, mas acabam descobrindo como o poder pode gerar novas formas de opressão.', '/img/livros/e3699e042b014b138542ee34ae701ca2.jpg', '2026-11-18 15:21:07.147879'),
+(114, 'O Sol é para Todos', 'Harper Lee', 'Drama', 'Pela perspectiva de uma menina, a história acompanha uma família no sul dos Estados Unidos e os conflitos sociais e raciais enfrentados por seu pai, um advogado.', '/img/livros/5810b70baeb54b9d89991ea98e4d7f8e.jpg', '2026-11-18 15:23:29.465986'),
+(115, 'A Menina que Não Sabia Ler', 'John Harding', 'Drama', 'Em uma propriedade isolada, uma jovem órfã começa a descobrir segredos perturbadores sobre sua família e o lugar onde vive.', '/img/livros/b9febfc48f764854930d068c4c0c06ff.jpg', '2026-11-18 15:24:06.944000'),
+(116, 'A Vida de Pi', 'Yann Martel', 'Drama', 'Após um naufrágio, um jovem indiano fica à deriva no oceano em um barco salva-vidas, acompanhado por um tigre-de-bengala.', '/img/livros/c17fbd125af547b08ace0d416772e1fc.jpg', '2026-11-18 15:24:43.749867'),
+(117, 'O Menino do Pijama Listrado', 'John Boyne', 'Drama', 'Durante a Segunda Guerra Mundial, Bruno, filho de um oficial alemão, conhece um garoto que vive do outro lado de uma cerca e desenvolve com ele uma amizade improvável.', '/img/livros/5e4146868d8a4db1abbc05b7c2f4eaf6.jpg', '2026-11-18 15:25:16.276294'),
+(118, 'A Cor Púrpura', 'Alice Walker', 'Drama', 'Celie, uma mulher negra no sul dos Estados Unidos, enfrenta uma vida marcada por injustiças e dificuldades enquanto descobre sua própria força e independência.', '/img/livros/4092fa7165fe42c29e2365b7e6b80584.jpg', '2026-11-18 15:25:46.367691'),
+(119, 'O Caçador de Pipas', 'Khaled Hosseini', 'Drama', 'Amir relembra sua infância no Afeganistão e a amizade com Hassan, marcada por um acontecimento que mudaria suas vidas. Anos depois, ele retorna ao país em busca de redenção.', '/img/livros/b805173056614759946fd0784a4ba4d3.jpg', '2026-11-18 15:26:11.082975'),
+(120, 'Reparação', 'Ian McEwan', 'Drama', 'Uma jovem escritora comete um erro que transforma profundamente a vida de duas pessoas, acompanhando as consequências de suas escolhas ao longo dos anos.', '/img/livros/7879b350003e431b9c8a5197ae5b7472.jpg', '2026-11-18 15:27:16.378897');
 
 -- --------------------------------------------------------
 
@@ -393,8 +416,9 @@ CREATE TABLE `reviews` (
 --
 
 INSERT INTO `reviews` (`Id`, `UsuarioId`, `LivroId`, `Comentario`, `Nota`, `DataCriacao`, `DataAtualizacao`) VALUES
-(1, '0fe93d38-fe35-44eb-8178-71cdffc22a52', 38, 'Duna apresenta uma história profunda e criativa, misturando ficção científica, política e aventura. A leitura exige atenção, mas vale a pena pelo universo fascinante.', 5, '2026-11-06 12:40:50.448151', NULL),
-(2, '40c3d855-6673-4337-8e6c-93c204c3dc5b', 75, 'Livro muito completo e recheado de elementos característicos da sociedade brasileira, correlacionando diversos estilos da literatura tornado a obra de fácil entendimento mas com profundidade exemplar... Realmente excepcional!', 4, '2026-11-17 13:53:23.552523', NULL);
+(2, '40c3d855-6673-4337-8e6c-93c204c3dc5b', 75, 'Livro muito completo e recheado de elementos característicos da sociedade brasileira, correlacionando diversos estilos da literatura tornado a obra de fácil entendimento mas com profundidade exemplar... Realmente excepcional!', 4, '2026-11-17 13:53:23.552523', NULL),
+(4, '8fd4f688-49cb-4d4e-94de-4c1522047764', 76, 'Um livro emocionante, reflexivo e cheio de significado. A história de Macabéa desperta empatia e revela, de maneira sensível, a realidade de quem vive à margem da sociedade. Uma obra que permanece na memória.', 5, '2026-11-18 17:37:18.161002', NULL),
+(5, '0e8e1ca1-61f0-4170-b8f2-35295c667c1e', 108, 'Uma leitura emocionante e cheia de ensinamentos sobre a vida. O Pequeno Príncipe mostra que as coisas mais importantes não podem ser vistas apenas com os olhos, mas compreendidas pelo coração.', 5, '2026-11-18 17:47:30.249683', NULL);
 
 --
 -- Índices para tabelas despejadas
@@ -514,13 +538,13 @@ ALTER TABLE `aspnetuserclaims`
 -- AUTO_INCREMENT de tabela `autoresdestaque`
 --
 ALTER TABLE `autoresdestaque`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de tabela `banners`
 --
 ALTER TABLE `banners`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT de tabela `destaquesmes`
@@ -532,19 +556,19 @@ ALTER TABLE `destaquesmes`
 -- AUTO_INCREMENT de tabela `favoritos`
 --
 ALTER TABLE `favoritos`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT de tabela `livros`
 --
 ALTER TABLE `livros`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=101;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=121;
 
 --
 -- AUTO_INCREMENT de tabela `reviews`
 --
 ALTER TABLE `reviews`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restrições para tabelas despejadas

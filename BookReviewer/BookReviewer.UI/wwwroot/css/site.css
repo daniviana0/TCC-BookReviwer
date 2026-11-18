@@ -278,7 +278,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .input-icon__btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; background: none; color: var(--brown-soft); cursor: pointer; border-radius: 50%; }
 .input-icon__btn:hover { background: var(--bg-soft); }
 .search-bar input, .input {
-    width: 100%; min-height: 50px; padding: 12px 18px;
+    width: 100%; min-height: 50px; padding: 12px 40px;
     background: #fff; border: 2px solid var(--border); border-radius: var(--radius-pill);
     transition: border-color .2s, box-shadow .2s;
 }
